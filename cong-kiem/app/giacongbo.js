@@ -2,7 +2,9 @@
    Mỗi gói là một bảng giá do cơ quan nhà nước công bố cho một khu vực, một kỳ. Giá CHƯA gồm thuế GTGT.
    Gói chỉ bổ sung dòng cho phần GỢI Ý giá ở màn hình Cập nhật đơn giá. App không tự thay giá nào vào dự toán:
    công trình chỉ đổi số khi người dùng duyệt từng giá, nên công trình đã lưu giữ nguyên số.
-   Tệp này KHÔNG được sửa khi ghép vào app. */
+   Tệp này KHÔNG được sửa khi ghép vào app.
+   Từ bản 1.41 có gói phiên bản 2: một văn bản công bố giá của nhiều mỏ, trạm ở các khu vực khác nhau, nên mỗi dòng có thể mang ô v
+   (khu vực của nơi bán, lấy trong danh sách VUNG). Dòng không có ô v thì thuộc khu vực chung của gói. Bản 1.40 từ chối gói phiên bản 2. */
 (function (root) {
   'use strict';
   const isObj = x => !!x && typeof x === 'object' && !Array.isArray(x);
@@ -14,7 +16,9 @@
   const chuan = s => boDau(s).toLowerCase().replace(/[^a-z0-9,.]+/g, ' ').trim();
   const khoa = (n, u) => chuan(n) + '|' + chuan(u);
   /* một bảng công bố có thể ghi cùng một vật liệu ở nhiều bãi, nhiều nhà sản xuất với giá khác nhau: khóa của dòng gồm cả nơi bán */
-  const khoaDong = r => khoa(r.n, r.u) + '|' + chuan(r.noi || '');
+  const khoaDong = r => khoa(r.n, r.u) + '|' + chuan(r.noi || '') + (r.v ? '|' + chuan(r.v) : '');
+  /* đúng tên khu vực app dùng ở màn hình Cập nhật đơn giá (capnhatgia.js) */
+  const VUNG = ['TP.HCM', 'TP.HCM cũ', 'Bình Dương cũ', 'Bà Rịa - Vũng Tàu cũ', 'Biên Hòa - Long Thành', 'Long An cũ', 'Tây Ninh cũ'];
   const kySo = ky => { const m = /^(\d{2})\/(\d{4})$/.exec(String(ky || '')); return m && +m[1] >= 1 && +m[1] <= 12 ? +m[2] * 12 + +m[1] : null; };
 
   /* Kiểm một gói. Trả về { ok, loi:[…], d } với d là bản đã làm sạch (chỉ giữ các ô app biết). Không ném lỗi. */
@@ -22,7 +26,7 @@
     const loi = [], them = s => { if (loi.length < 12) loi.push(sach(s)); };
     try {
       if (!isObj(x) || x.loai !== 'gia-cong-bo') return { ok: false, loi: ['Tệp không phải gói giá công bố của app.'], d: null };
-      if (x.phien_ban !== 1) return { ok: false, loi: ['Gói thuộc phiên bản app này chưa đọc được. Cần bản app mới hơn.'], d: null };
+      if (x.phien_ban !== 1 && x.phien_ban !== 2) return { ok: false, loi: ['Gói thuộc phiên bản app này chưa đọc được. Cần bản app mới hơn.'], d: null };
       const chu = (v, max, nhan, batBuoc = true) => {
         if (v == null || v === '') { if (batBuoc) them(nhan + ' còn trống.'); return ''; }
         if (typeof v !== 'string') { them(nhan + ' phải là chữ.'); return ''; }
@@ -31,7 +35,7 @@
         const s = v.trim(); if (!s && batBuoc) them(nhan + ' còn trống.'); if (s.length > max) them(nhan + ' dài quá ' + max + ' ký tự.');
         return s.slice(0, max);
       };
-      const d = { loai: 'gia-cong-bo', phien_ban: 1 };
+      const d = { loai: 'gia-cong-bo', phien_ban: x.phien_ban };
       if (typeof x.ma !== 'string' || !MA.test(x.ma)) them('Mã gói không hợp lệ.'); else d.ma = x.ma;
       if (typeof x.chuoi !== 'string' || !MA.test(x.chuoi)) them('Mã chuỗi công bố (ô chuoi) không hợp lệ.'); else d.chuoi = x.chuoi;
       d.vung = chu(x.vung, 60, 'Khu vực');
@@ -65,6 +69,7 @@
         const gc = chu(r.gc, GIOI_HAN.gc, o + 'ghi chú', false); if (gc) q.gc = gc;
         const noi = chu(r.noi, GIOI_HAN.noi, o + 'nơi bán', false); if (noi) q.noi = noi;
         const dk = chu(r.dk, GIOI_HAN.dk, o + 'điều kiện thương mại', false); if (dk) q.dk = dk;
+        if (x.phien_ban === 2 && r.v != null) { if (!VUNG.includes(r.v)) return them(o + 'khu vực của nơi bán (ô v) không có trong danh sách của app.'); q.v = r.v; }
         if (r.alias != null) {
           if (!Array.isArray(r.alias) || r.alias.length > GIOI_HAN.alias) return them(o + 'danh sách tên khác không hợp lệ.');
           q.alias = r.alias.map(a => chu(a, GIOI_HAN.ten, o + 'tên khác')).filter(Boolean);
@@ -85,7 +90,7 @@
     const nguon = `${d.vb}, ${d.co_quan}, giá tháng ${d.ky}`;
     return d.dong.map(r => {
       const viTri = [r.pl, 'trang ' + r.p].filter(Boolean).join(', ');
-      const o = { k: r.k, n: r.n, u: r.u, gia: r.gia, nguon, noi: r.noi || d.vung, vung: d.vung, url: d.nguon, ngay: dmy(d.ngay), gc: [r.gc, viTri, 'nhận qua internet'].filter(Boolean).join('; '), goi: d.ma };
+      const o = { k: r.k, n: r.n, u: r.u, gia: r.gia, nguon, noi: r.noi || r.v || d.vung, vung: r.v || d.vung, url: d.nguon, ngay: dmy(d.ngay), gc: [r.gc, viTri, 'nhận qua internet'].filter(Boolean).join('; '), goi: d.ma };
       if (r.alias && r.alias.length) o.alias = r.alias.slice();
       if (r.dk) o.dk = r.dk;
       if (r.cc) o.cc = 1; if (r.mo) o.mo = 1;
@@ -105,16 +110,16 @@
     const daCo = new Map(), them = [], tk = []; let boCu = 0;
     for (const d of G) {
       const S = daCo.get(d.chuoi) || new Set(), moi = new Set(); let n = 0;
-      for (const o of sangKho(d)) { const k = khoa(o.n, o.u) + '|' + chuan(o.noi === d.vung ? '' : o.noi); if (S.has(k)) { boCu++; continue; } moi.add(k); them.push(o); n++; }
+      for (const o of sangKho(d)) { const k = khoa(o.n, o.u) + '|' + chuan(o.noi === d.vung ? '' : o.noi) + (o.vung !== d.vung ? '|' + chuan(o.vung) : ''); if (S.has(k)) { boCu++; continue; } moi.add(k); them.push(o); n++; }
       for (const k of moi) S.add(k); daCo.set(d.chuoi, S);
       tk.push({ ma: d.ma, chuoi: d.chuoi, ky: d.ky, vung: d.vung, dong: n });
     }
-    const thay = G.filter(d => d.thay_nguon && d.thay_nguon.length).map(d => ({ s: d.thay_nguon, v: chuan(d.vung), k: new Set(d.dong.flatMap(r => [r.n, ...(r.alias || [])].map(a => khoa(a, r.u)))) }));
+    const thay = G.filter(d => d.thay_nguon && d.thay_nguon.length).map(d => { const k = new Map(); for (const r of d.dong) { const v = chuan(r.v || d.vung), S = k.get(v) || new Set(); for (const a of [r.n, ...(r.alias || [])]) S.add(khoa(a, r.u)); k.set(v, S); } return { s: d.thay_nguon, k }; });
     let boGoc = 0;
     const giu = goc.filter(x => {
       if (!x || typeof x.nguon !== 'string') return true;
       const ks = [x.n, ...(x.alias || [])].map(a => khoa(a, x.u));
-      const bo = thay.some(t => t.v === chuan(x.vung || x.noi || '') && t.s.some(s => x.nguon.includes(s)) && ks.some(k => t.k.has(k)));
+      const vx = chuan(x.vung || x.noi || ''); const bo = thay.some(t => t.k.has(vx) && t.s.some(s => x.nguon.includes(s)) && ks.some(k => t.k.get(vx).has(k)));
       if (bo) boGoc++; return !bo;
     });
     return { items: giu.concat(them), them: them.length, boGoc, boCu, goi: tk };
@@ -139,6 +144,6 @@
     return { ds: hop.filter(g => giu.has(g)), bo };
   }
 
-  root.GiaCongBo = { don, GIU_KY,  kiem, sangKho, gop, khoa, khoaDong, kySo, GIOI_HAN };
+  root.GiaCongBo = { don, GIU_KY, VUNG, kiem, sangKho, gop, khoa, khoaDong, kySo, GIOI_HAN };
   if (typeof module !== 'undefined') module.exports = root.GiaCongBo;
 })(typeof self !== 'undefined' ? self : this);

@@ -1,0 +1,161 @@
+{
+  "mo_ta": "Quy tắc đổi bảng công bố giá hằng tháng của Sở Xây dựng TP.HCM sang gói phiên bản 2. Lập 01/01/2027 từ Thông báo 44729/TB-SXD-KTVLXD (giá tháng 11/2026). Khu vực của nơi bán lấy theo địa chỉ mỏ, trạm ghi trong chính văn bản; ô vc chỉ ghi khi văn bản không nói rõ điều kiện vận chuyển và là cách hiểu của người lập quy tắc. Tháng sau có nơi bán mới thì bộ chuyển dừng, phải thêm dòng ở đây.",
+  "noi_ban": [
+    {
+      "co": "Thường Tân",
+      "v": "Bình Dương cũ"
+    },
+    {
+      "co": "Tân Mỹ",
+      "v": "Bình Dương cũ"
+    },
+    {
+      "co": "Tam Lập",
+      "v": "Bình Dương cũ"
+    },
+    {
+      "co": "Phú Giáo",
+      "v": "Bình Dương cũ"
+    },
+    {
+      "co": "Minh Thạnh",
+      "v": "Bình Dương cũ"
+    },
+    {
+      "co": "Dầu Tiếng",
+      "v": "Bình Dương cũ"
+    },
+    {
+      "co": "FICO-YTL, Bình Dương",
+      "v": "Bình Dương cũ"
+    },
+    {
+      "co": "Châu Pha",
+      "v": "Bà Rịa - Vũng Tàu cũ"
+    },
+    {
+      "co": "Hồ Tràm",
+      "v": "Bà Rịa - Vũng Tàu cũ"
+    },
+    {
+      "co": "Tân Phước",
+      "v": "Bà Rịa - Vũng Tàu cũ"
+    },
+    {
+      "co": "Thị Vải, xã",
+      "v": "Bà Rịa - Vũng Tàu cũ"
+    },
+    {
+      "co": "núi Ông Trịnh",
+      "v": "Bà Rịa - Vũng Tàu cũ"
+    },
+    {
+      "co": "Xuyên Mộc",
+      "v": "Bà Rịa - Vũng Tàu cũ"
+    },
+    {
+      "co": "HODECO",
+      "v": "Bà Rịa - Vũng Tàu cũ"
+    },
+    {
+      "co": "bê tông Công nghệ cao Việt Hàn",
+      "v": "Bà Rịa - Vũng Tàu cũ"
+    },
+    {
+      "co": "Tấn Lộc",
+      "v": "Bà Rịa - Vũng Tàu cũ"
+    },
+    {
+      "co": "Phước Tân",
+      "v": "Biên Hòa - Long Thành",
+      "vc": "cc"
+    },
+    {
+      "co": "SIC",
+      "pl": "Bê tông nhựa",
+      "v": "Biên Hòa - Long Thành"
+    },
+    {
+      "co": "AnCo",
+      "v": "Biên Hòa - Long Thành"
+    },
+    {
+      "co": "CN Đồng Nai",
+      "v": "Biên Hòa - Long Thành"
+    },
+    {
+      "co": "Sản xuất – Thương mại và Xây dựng Việt Hàn",
+      "v": "TP.HCM",
+      "vc": "den"
+    }
+  ],
+  "pl_mac_dinh": [
+    {
+      "pl": "Thép",
+      "v": "TP.HCM"
+    },
+    {
+      "pl": "Nhựa đường",
+      "v": "TP.HCM"
+    },
+    {
+      "pl": "Xi măng",
+      "v": "TP.HCM"
+    },
+    {
+      "pl": "Cát",
+      "v": "TP.HCM",
+      "chi_khi_trong": true
+    },
+    {
+      "pl": "Đá",
+      "v": "TP.HCM",
+      "chi_khi_trong": true
+    }
+  ],
+  "cot_gia": {
+    "Khu vực 1": "TP.HCM cũ",
+    "Khu vực 2": "Bình Dương cũ",
+    "Khu vực 3": "Bà Rịa - Vũng Tàu cũ"
+  },
+  "chu_thich_cot": "theo chú thích đầu phụ lục: Khu vực 1 là TP.HCM cũ, Khu vực 2 là Bình Dương cũ, Khu vực 3 là Bà Rịa - Vũng Tàu cũ",
+  "cot_gia_rieng": [
+    {
+      "co": "Vicem Hà Tiên",
+      "v": "TP.HCM",
+      "vung_ban_hang": [
+        {
+          "co": "Vùng bán hàng \"Hồ Chí Minh\"",
+          "v": "TP.HCM cũ"
+        },
+        {
+          "co": "Vùng bán hàng \"Bình Dương\"",
+          "v": "Bình Dương cũ"
+        },
+        {
+          "co": "Vùng bán hàng \"Bà Rịa Vũng Tàu\"",
+          "v": "Bà Rịa - Vũng Tàu cũ"
+        }
+      ],
+      "bo_vung": [
+        "Côn Đảo"
+      ]
+    }
+  ],
+  "trung_giu_ca_hai": [
+    {
+      "pl": "Đá",
+      "stt": [
+        "240",
+        "241"
+      ]
+    },
+    {
+      "pl": "Xi măng",
+      "stt": [
+        "78",
+        "79"
+      ]
+    }
+  ]
+}
