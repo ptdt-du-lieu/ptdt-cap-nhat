@@ -2,7 +2,7 @@
 /* CỔNG KIỂM của kho cập nhật. Không cần cài thêm gì, chỉ cần Node 18 trở lên.
    node cong-kiem/kiem.js kho [--hom YYYY-MM-DD]
        Soát cả kho: mục lục đúng dạng, từng gói khớp mã băm và qua đúng hàm kiểm của app.
-   node cong-kiem/kiem.js them <gói ứng viên.json> <bản đọc thứ hai.json> [--hom YYYY-MM-DD] [--thu]
+   node cong-kiem/kiem.js them <gói ứng viên.json> <bản đọc thứ hai.json> [--hom YYYY-MM-DD] [--thu] [--thu-hoi <mã gói cũ> --ly-do "<lý do>"]
        Kiểm một gói mới. Đạt hết thì chép vào goi/, tăng số mục lục, ghi bảng so vào bang-so/. Có --thu thì chỉ kiểm, không ghi.
        Hỏng bất kỳ điều nào thì không ghi gì và thoát mã 1.
    Ai lập gói (Antigravity, Claude hay người) cũng phải qua đúng lệnh này. Bên lập gói không tự chấm. */
@@ -153,11 +153,16 @@ async function kiemKho(hom, goc = GOC) {
 }
 
 /* ----- thêm một gói ----- */
-async function them(fUng, fDoc2, hom, thu, goc = GOC) {
+async function them(fUng, fDoc2, hom, thu, goc = GOC, thuHoiMa = null, lyDo = '') {
   const loi = [], ghi = [];
   const raw = fs.readFileSync(fUng), g = JSON.parse(raw.toString('utf8')), g2 = doc(fDoc2);
   const kh = await kiemKho(hom, goc);
-  const ml = kh.ml || { loai: 'muc-luc-cap-nhat', phien_ban: 1, so: 0, ngay: hom, goi: [] };
+  const ml0 = kh.ml || { loai: 'muc-luc-cap-nhat', phien_ban: 1, so: 0, ngay: hom, goi: [] };
+  /* Thu hồi kèm theo (chỉ loại gói ở goi_them): gói cũ rời mục lục, mã của nó vào thu_hoi_them, tệp bị xóa khỏi goi/ (lịch sử git còn giữ). Gói mới phải cùng loại. */
+  let ml = ml0, cuThuHoi = null;
+  if (thuHoiMa) { cuThuHoi = (ml0.goi_them || []).find(x => x.ma === thuHoiMa && x.loai === g.loai);
+    if (!cuThuHoi) loi.push(`Không có gói ${thuHoiMa} loại ${g.loai} ở goi_them để thu hồi.`); else if (!String(lyDo).trim()) loi.push('Thu hồi phải có lý do.');
+    else ml = { ...ml0, goi_them: ml0.goi_them.filter(x => x !== cuThuHoi), thu_hoi_them: [...(ml0.thu_hoi_them || []), { loai: g.loai, ma: thuHoiMa, ly_do: String(lyDo).trim() }] }; }
   /* các lỗi nguồn của gói đã phát hành trước khi có quy tắc không chặn gói mới, chỉ ghi lại */
   for (const l of kh.loi) (l.startsWith('[nguồn]') ? ghi : loi).push((l.startsWith('[nguồn]') ? 'Gói cũ trong kho: ' : 'Kho đang hỏng: ') + l);
   const fn = KIEM[g.loai]; if (!fn) return { ok: false, loi: ['Loại gói app không biết: ' + g.loai], ghi };
@@ -186,22 +191,23 @@ async function them(fUng, fDoc2, hom, thu, goc = GOC) {
   /* loại gói có từ bản 1.40 nằm ở goi_them để bản 1.39 (không biết loại mới) vẫn đọc được mục lục */
   const moi = laThem(g.loai) ? { ...ml, so: ml.so + 1, ngay: hom, goi_them: [...(ml.goi_them || []), dongML] } : { ...ml, so: ml.so + 1, ngay: hom, goi: [...ml.goi, dongML] };
   const km = CapNhat.kiemMucLuc(moi, hom); if (!km.ok) loi.push(...km.loi.map(l => 'Mục lục mới: ' + l));
-  const bang = [`# Bảng so gói ${ma} (${g.loai})`, '', `Ngày kiểm: ${hom}. Mục lục số ${ml.so} lên ${moi.so}.`, '', g.loai === 'gia-cong-bo' ? '| Vật liệu | Kỳ trước (đồng) | Kỳ này (đồng) | Ghi chú |' : g.loai === 'can-cu-du-bao-gia' ? '| Nhóm | Kỳ trước (thấp / giữa / cao) | Kỳ này | Ghi chú |' : '| Phần | Số lượng | | |', '|---|---|---|---|', ...sv.dong, '', ...(ghi.length ? ['Ghi chú của cổng kiểm:', ...ghi.map(x => '- ' + x), ''] : []), 'Nguồn của gói:', ...(g.loai === 'gia-cong-bo' ? [`- ${g.vb}, ${g.co_quan}, công bố ${g.ngay}, giá tháng ${g.ky}, ${g.vung}: ${g.nguon}`, ...(g.tep_goc || []).map(x => `- Tệp gốc ${x.pl ? x.pl + ', ' : ''}${x.ten}, SHA-256 ${x.sha256}: ${x.url}`)] : g.loai === 'goi-van-ban' ? [`- ${g.vb}, ký ${g.ngay_ky}, hiệu lực ${g.hieu_luc}: ${g.nguon}`] : Object.values(g.nguon || {}).map(v => `- ${v.ten}, ${v.ngay}: ${v.url}`)), ''].join('\n');
+  const bang = [`# Bảng so gói ${ma} (${g.loai})`, '', `Ngày kiểm: ${hom}. Mục lục số ${ml.so} lên ${moi.so}.` + (cuThuHoi ? ` Thu hồi gói ${thuHoiMa}: ${String(lyDo).trim()}` : ''), '', g.loai === 'gia-cong-bo' ? '| Vật liệu | Kỳ trước (đồng) | Kỳ này (đồng) | Ghi chú |' : g.loai === 'can-cu-du-bao-gia' ? '| Nhóm | Kỳ trước (thấp / giữa / cao) | Kỳ này | Ghi chú |' : '| Phần | Số lượng | | |', '|---|---|---|---|', ...sv.dong, '', ...(ghi.length ? ['Ghi chú của cổng kiểm:', ...ghi.map(x => '- ' + x), ''] : []), 'Nguồn của gói:', ...(g.loai === 'gia-cong-bo' ? [`- ${g.vb}, ${g.co_quan}, công bố ${g.ngay}, giá tháng ${g.ky}, ${g.vung}: ${g.nguon}`, ...(g.tep_goc || []).map(x => `- Tệp gốc ${x.pl ? x.pl + ', ' : ''}${x.ten}, SHA-256 ${x.sha256}: ${x.url}`)] : g.loai === 'goi-van-ban' ? [`- ${g.vb}, ký ${g.ngay_ky}, hiệu lực ${g.hieu_luc}: ${g.nguon}`] : Object.values(g.nguon || {}).map(v => `- ${v.ten}, ${v.ngay}: ${v.url}`)), ''].join('\n');
   if (loi.length || thu) return { ok: !loi.length, loi, ghi, bang, ma, so: moi.so };
   fs.mkdirSync(path.join(goc, 'goi'), { recursive: true }); fs.mkdirSync(path.join(goc, 'bang-so'), { recursive: true });
+  const rawCu = cuThuHoi ? fs.readFileSync(path.join(goc, cuThuHoi.tep)) : null; if (cuThuHoi) fs.rmSync(path.join(goc, cuThuHoi.tep));
   fs.writeFileSync(path.join(goc, tep), raw);
   fs.writeFileSync(path.join(goc, 'muc-luc.json'), JSON.stringify(moi, null, 1) + '\n');
   fs.writeFileSync(path.join(goc, 'bang-so', ma + '.md'), bang);
   const sau = await kiemKho(hom, goc); const hong = sau.loi.filter(l => !l.startsWith('[nguồn]'));
-  if (hong.length) { fs.rmSync(path.join(goc, tep)); fs.rmSync(path.join(goc, 'bang-so', ma + '.md')); fs.writeFileSync(path.join(goc, 'muc-luc.json'), JSON.stringify(ml, null, 1) + '\n'); return { ok: false, loi: hong.map(l => 'Sau khi ghi, kho không qua kiểm (đã trả lại như cũ): ' + l), ghi, bang, ma }; }
+  if (hong.length) { fs.rmSync(path.join(goc, tep)); fs.rmSync(path.join(goc, 'bang-so', ma + '.md')); if (cuThuHoi) fs.writeFileSync(path.join(goc, cuThuHoi.tep), rawCu); fs.writeFileSync(path.join(goc, 'muc-luc.json'), JSON.stringify(ml0, null, 1) + '\n'); return { ok: false, loi: hong.map(l => 'Sau khi ghi, kho không qua kiểm (đã trả lại như cũ): ' + l), ghi, bang, ma }; }
   return { ok: true, loi: [], ghi, bang, ma, so: moi.so, tep };
 }
 
 module.exports = { soGiaVoiLopChu, kiemKho, them, kiemNguon, loaiNguon, dauSo, soHaiLanDoc, soVoiTruoc, NGUONG };
 if (require.main === module) (async () => {
-  const a = process.argv.slice(2), i = a.indexOf('--hom'), hom = i >= 0 ? a[i + 1] : homNay(), thu = a.includes('--thu');
-  const tv = a.filter((x, j) => !x.startsWith('--') && (i < 0 || j !== i + 1));
+  const a = process.argv.slice(2), i = a.indexOf('--hom'), hom = i >= 0 ? a[i + 1] : homNay(), thu = a.includes('--thu'), ih = a.indexOf('--thu-hoi'), il = a.indexOf('--ly-do');
+  const bo = new Set([i, ih, il].filter(j => j >= 0).map(j => j + 1)), tv = a.filter((x, j) => !x.startsWith('--') && !bo.has(j));
   if (tv[0] === 'kho') { const r = await kiemKho(hom); const nang = r.loi.filter(l => !l.startsWith('[nguồn]')); for (const l of r.loi) console.log((l.startsWith('[nguồn]') ? 'GHI CHÚ ' : 'HỎNG ') + l); console.log(nang.length ? `KHO HỎNG ${nang.length} điều` : `KHO ĐẠT: mục lục số ${r.ml.so}, ${moiGoi(r.ml).length} gói`); process.exit(nang.length ? 1 : 0); }
-  if (tv[0] === 'them' && tv[1] && tv[2]) { const r = await them(tv[1], tv[2], hom, thu); for (const l of r.loi) console.log('HỎNG ' + l); for (const l of r.ghi) console.log('GHI CHÚ ' + l); console.log(r.ok ? (thu ? `ĐẠT (chỉ kiểm, chưa ghi): gói ${r.ma}` : `ĐẠT: đã thêm gói ${r.ma}, mục lục số ${r.so}`) : `KHÔNG PHÁT HÀNH: ${r.loi.length} điều hỏng`); process.exit(r.ok ? 0 : 1); }
-  console.log('Cách dùng: node cong-kiem/kiem.js kho | them <gói.json> <bản đọc thứ hai.json> [--hom YYYY-MM-DD] [--thu]'); process.exit(2);
+  if (tv[0] === 'them' && tv[1] && tv[2]) { const r = await them(tv[1], tv[2], hom, thu, undefined, ih >= 0 ? a[ih + 1] : null, il >= 0 ? a[il + 1] : ''); for (const l of r.loi) console.log('HỎNG ' + l); for (const l of r.ghi) console.log('GHI CHÚ ' + l); console.log(r.ok ? (thu ? `ĐẠT (chỉ kiểm, chưa ghi): gói ${r.ma}` : `ĐẠT: đã thêm gói ${r.ma}, mục lục số ${r.so}`) : `KHÔNG PHÁT HÀNH: ${r.loi.length} điều hỏng`); process.exit(r.ok ? 0 : 1); }
+  console.log('Cách dùng: node cong-kiem/kiem.js kho | them <gói.json> <bản đọc thứ hai.json> [--hom YYYY-MM-DD] [--thu] [--thu-hoi <mã gói cũ> --ly-do "<lý do>"]'); process.exit(2);
 })();

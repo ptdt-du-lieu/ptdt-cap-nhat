@@ -1,7 +1,7 @@
 {
  "loai": "muc-luc-cap-nhat",
  "phien_ban": 1,
- "so": 2,
+ "so": 3,
  "ngay": "2027-01-01",
  "goi": [
   {
@@ -24,11 +24,18 @@
  "goi_them": [
   {
    "loai": "gia-cong-bo",
-   "ma": "gia-hcm-2026-11",
-   "tep": "goi/gia-gia-hcm-2026-11.json",
-   "sha256": "b57ddea765a2b7804234854082382640562fa7ae27882f5d9c610e2d10a6ea91",
-   "cb": 414937,
+   "ma": "gia-hcm-2026-11-b",
+   "tep": "goi/gia-gia-hcm-2026-11-b.json",
+   "sha256": "2345cdaa4d0a47f470591637c33815ed8aa0f840a37c9e0f0bb1cb557cab1ff0",
+   "cb": 452082,
    "ngay": "2026-12-09"
+  }
+ ],
+ "thu_hoi_them": [
+  {
+   "loai": "gia-cong-bo",
+   "ma": "gia-hcm-2026-11",
+   "ly_do": "Phát hành lại kèm tên vật tư tương đương theo bảng đã duyệt 01/01/2027; giá, nơi bán, nguồn không đổi"
   }
  ]
 }

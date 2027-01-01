@@ -48,6 +48,23 @@ const co = (r, re) => r.loi.some(l => re.test(l));
     ok(/SHA-256 d7c52b14/.test(r.bang) && /kinhtexaydung\.gov\.vn/.test(r.bang), 'Bảng so ghi văn bản, tệp gốc kèm mã băm và đường dẫn');
     global.self = global; const C0 = require('./capnhat-1.39.js'), m0 = C0.kiemMucLuc(ml, HOM); ok(m0.ok && m0.d.goi.length === 2, 'Bản app 1.39 vẫn đọc được mục lục sau khi có gói giá', m0.loi);
     ok((await K.kiemKho(HOM, kho)).loi.length === 0, 'Soát cả kho sau khi thêm gói giá: đạt');
+    { /* phát hành lại kỳ đã có: phải mã mới kèm thu hồi mã cũ */
+      const gb = g0(); gb.ma = 'hn-2026-04-b'; const fb = ghi('gb.json', gb), doc = () => JSON.parse(fs.readFileSync(path.join(kho, 'muc-luc.json'), 'utf8'));
+      let q = await K.them(fb, L2, HOM, false, kho); ok(!q.ok && co(q, /đã có gói kỳ/) && doc().so === 2, 'Phát hành lại cùng kỳ mà không thu hồi mã cũ bị từ chối', q.loi);
+      q = await K.them(fb, L2, HOM, false, kho, 'hn-2026-04', ' '); ok(!q.ok && co(q, /phải có lý do/), 'Thu hồi không ghi lý do bị từ chối', q.loi);
+      q = await K.them(fb, L2, HOM, false, kho, 'khong-co', 'thử'); ok(!q.ok && co(q, /Không có gói khong-co/), 'Thu hồi mã không có trong mục lục bị từ chối', q.loi);
+      q = await K.them(fb, L2, HOM, false, kho, 'hn-2026-04', 'Thêm tên tương đương'); const m2 = doc();
+      ok(q.ok && m2.so === 3 && m2.goi_them.length === 1 && m2.goi_them[0].ma === 'hn-2026-04-b' && m2.thu_hoi_them.length === 1 && m2.thu_hoi_them[0].ma === 'hn-2026-04' && !fs.existsSync(path.join(kho, 'goi/gia-hn-2026-04.json')) && fs.existsSync(path.join(kho, 'goi/gia-hn-2026-04-b.json')) && /Thu hồi gói hn-2026-04/.test(q.bang), 'Phát hành lại kèm thu hồi: mã cũ rời mục lục vào thu_hoi_them, tệp cũ bị gỡ, mục lục lên số 3', [q.loi, m2.goi_them, m2.thu_hoi_them]);
+      ok((await K.kiemKho(HOM, kho)).loi.length === 0, 'Soát cả kho sau khi phát hành lại kèm thu hồi: đạt'); }
+    { /* bảng tên vật tư tương đương */
+      ok(CH.tenBang('Thép  ø10 Đá Ф12') === 'thep d10 da d12', 'Chuẩn hóa tên cho bảng tên: bỏ dấu, chữ thường, ký hiệu đường kính thành d', CH.tenBang('Thép  ø10 Đá Ф12'));
+      const B = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../quy-tac/bang-ten-hcm-sxd.json'), 'utf8')), M = JSON.parse(fs.readFileSync(path.join(MAU, 'bang-ten-hcm-2026-11.json'), 'utf8'));
+      const S = M.map(x => ({ pl: x[0], n: x[1], ...(x[2] ? { alias: x[2].slice() } : {}) })), gt = CH.ganTen(S, B), lech = S.map((q, i) => JSON.stringify(q.alias || null) === JSON.stringify(M[i][3] || null) ? null : i).filter(i => i != null);
+      ok(gt.la.length === 0 && gt.n === 580 && lech.length === 0, 'Bảng tên TP.HCM: 852 dòng tháng 11/2026 ra đúng tên khác mong đợi, 580 dòng được gắn, không tên nào lọt ngoài bảng', [gt.n, gt.la.slice(0, 3), lech.slice(0, 5)]);
+      const la = CH.ganTen([{ pl: 'Phụ lục 1 - Thép', n: 'Vật liệu lạ chưa có nhóm' }, { pl: 'Phụ lục 99', n: 'Thép cuộn D6' }], B); ok(la.la.length === 2 && la.n === 0, 'Tên không rơi vào nhóm nào, hoặc phụ lục lạ, bị nêu ra chứ không tự ghép', la);
+      const bo = [{ pl: 'Phụ lục 1 - Thép', n: 'Thép cuộn D6 dùng cán kéo' }, { pl: 'Phụ lục 14 - Bê tông thương phẩm', n: 'Bê tông trộn sẵn M250' }, { pl: 'Phụ lục 14 - Bê tông thương phẩm', n: 'Bê tông trộn sẵn M250/C20' }]; CH.ganTen(bo, B);
+      ok(!bo[0].alias && bo[1].alias && !bo[1].alias.some(x => / C\d/.test(x)) && bo[2].alias.some(x => / C20/.test(x)), 'Nhóm mức bỏ không gắn tên; cấp C của bê tông chỉ gắn khi tên của Sở tự ghi', bo.map(x => x.alias));
+      const cd = CH.doi([D], { ...O, bangTen: { nhom: [] } }); ok(!cd.ok && cd.loi.some(l => /chỉ dùng cùng --quy-tac/.test(l)), 'Bộ chuyển không lặng lẽ bỏ qua bảng tên khi thiếu quy tắc', cd.loi); }
     { const g = g0(); g.ma = 'hn-2026-05'; g.ky = '05/2026'; g.ngay = '2026-05-25'; g.dong[0].gia *= 4; const l2 = sao(JSON.parse(fs.readFileSync(L2, 'utf8'))); l2.doc[0].trang['4'].push(g.dong[0].gia); r = await them(g, kho, ghi('l2.json', l2)); ok(!r.ok && co(r, /Vượt ngưỡng.*gấp 4\.00 lần/), 'Giá gấp 4 lần kỳ trước: dừng, nghi sai đơn vị', r.loi);
       g.dong[0].gia = Math.round(g.dong[0].gia / 4 * 1.2); l2.doc[0].trang['4'].push(g.dong[0].gia); r = await K.them(ghi('g.json', g), ghi('l2.json', l2), HOM, true, kho); ok(r.ok && /\+20\.0%/.test(r.bang) && /giữ giá 24, tăng 1/.test(r.bang), 'Giá tăng 20%: không dừng nhưng nêu rõ trong bảng so', [r.loi, r.bang.slice(0, 600)]); }
     { const g = g0(); g.ma = 'hn-2026-04b'; r = await them(g, kho); ok(!r.ok && co(r, /đã có gói kỳ 04\/2026/), 'Cùng chuỗi cùng kỳ phát hành lần hai bị chặn', r.loi); }

@@ -1,0 +1,1052 @@
+{
+ "mo_ta": "Bảng tên vật tư tương đương cho bảng công bố giá của Sở Xây dựng TP.HCM, người duyệt duyệt 01/01/2027. khop, tru là biểu thức chạy trên tên của Sở đã bỏ dấu, chữ thường, ký hiệu đường kính thành d; trong một phụ lục lấy nhóm ĐẦU TIÊN khớp; muc td thì gắn tên khác vào gói, bo thì không. tham_khao là các cặp chưa ghép. Tên mới không rơi vào nhóm nào thì bộ chuyển dừng, người duyệt xếp nhóm rồi mới thêm ở đây.",
+ "nhom": [
+  {
+   "id": "T01",
+   "nhom": "Thép cuộn D6, D6,5",
+   "pl": "Phụ lục 1 - Thép",
+   "khop": "^thep cuon d6",
+   "tru": "can keo",
+   "alias": [
+    "Thép tròn D6",
+    "Thép tròn D6mm",
+    "Thép cuộn D6",
+    "Thép tròn D<=10mm",
+    "Thép tròn ɸ≤10mm"
+   ],
+   "muc": "td",
+   "gc": "Theo cách app đang ghép thép cuộn D6, D8 với \"Thép tròn D<=10mm\""
+  },
+  {
+   "id": "T02",
+   "nhom": "Thép cuộn D6 dùng cán kéo, không logo",
+   "pl": "Phụ lục 1 - Thép",
+   "khop": "^thep cuon d6.*can keo",
+   "tru": null,
+   "alias": [],
+   "muc": "bo",
+   "gc": "Phôi cán kéo, không phải thép xây dựng"
+  },
+  {
+   "id": "T03",
+   "nhom": "Thép cuộn D8",
+   "pl": "Phụ lục 1 - Thép",
+   "khop": "^thep cuon d8",
+   "tru": null,
+   "alias": [
+    "Thép tròn D8",
+    "Thép tròn D8mm",
+    "Thép cuộn D8",
+    "Thép tròn D<=10mm",
+    "Thép tròn ɸ≤10mm"
+   ],
+   "muc": "td",
+   "gc": ""
+  },
+  {
+   "id": "T04",
+   "nhom": "Thép thanh vằn D10",
+   "pl": "Phụ lục 1 - Thép",
+   "khop": "^thep thanh van( (cb300|cb400)-v)?:? ?d?10( ?mm)?\\b(?!.*(cb500|sd390|sd490))",
+   "tru": null,
+   "alias": [
+    "Thép tròn D10",
+    "Thép tròn D10mm",
+    "Thép thanh vằn D10",
+    "Thép tròn D<=10mm",
+    "Thép tròn ɸ≤10mm"
+   ],
+   "muc": "td",
+   "gc": ""
+  },
+  {
+   "id": "T05",
+   "nhom": "Thép thanh vằn D12 đến D32, mác CB300-V, CB400-V hoặc không ghi mác",
+   "pl": "Phụ lục 1 - Thép",
+   "khop": "^thep thanh van( (cb300|cb400)-v)?:? ?d?(1[2-9]|2\\d|3[0-2])",
+   "tru": null,
+   "alias": [
+    "Thép tròn D<=18mm",
+    "Thép tròn ɸ≤18mm",
+    "Thép tròn D>18mm",
+    "Thép tròn ɸ>18mm",
+    "Thép thanh vằn"
+   ],
+   "muc": "td",
+   "gc": "Sở công bố một giá cho cả dải đường kính; app đang ghép dải D12-D32 với \"D<=18mm\", bảng thêm \"D>18mm\""
+  },
+  {
+   "id": "T06",
+   "nhom": "Thép thanh vằn mác CB500, SD390, SD490 và đường kính từ D36",
+   "pl": "Phụ lục 1 - Thép",
+   "khop": "^thep thanh van",
+   "tru": null,
+   "alias": [],
+   "muc": "bo",
+   "gc": "Mác, cỡ đặc biệt; dự toán ghi rõ mác mới ghép"
+  },
+  {
+   "id": "T07",
+   "nhom": "Thép gân ren",
+   "pl": "Phụ lục 1 - Thép",
+   "khop": "^thep gan ren",
+   "tru": null,
+   "alias": [],
+   "muc": "bo",
+   "gc": "Thép ren nối ống, không phải cốt thép thường"
+  },
+  {
+   "id": "T08",
+   "nhom": "Thép thanh tròn trơn SS400",
+   "pl": "Phụ lục 1 - Thép",
+   "khop": "^thep thanh tron tron",
+   "tru": null,
+   "alias": [
+    "Thép tròn trơn SS400",
+    "Thép thanh tròn trơn"
+   ],
+   "muc": "td",
+   "gc": ""
+  },
+  {
+   "id": "T09",
+   "nhom": "Thép góc cạnh đều",
+   "pl": "Phụ lục 1 - Thép",
+   "khop": "^thep goc",
+   "tru": null,
+   "alias": [
+    "Thép góc",
+    "Thép góc cạnh đều",
+    "Thép hình chữ L"
+   ],
+   "muc": "td",
+   "gc": "Với tên \"Thép hình\" chung chung: chỉ tham khảo, xem T15"
+  },
+  {
+   "id": "T10",
+   "nhom": "Thép hộp mạ kẽm Z080, Z120",
+   "pl": "Phụ lục 1 - Thép",
+   "khop": "^thep hop ma kem",
+   "tru": null,
+   "alias": [
+    "Thép hộp mạ kẽm"
+   ],
+   "muc": "td",
+   "gc": "Gộp mọi kích thước, app lấy giá giữa theo kg"
+  },
+  {
+   "id": "T11",
+   "nhom": "Thép hộp Hoa Sen Mag Shield ZM080",
+   "pl": "Phụ lục 1 - Thép",
+   "khop": "^thep hop hoa sen",
+   "tru": null,
+   "alias": [],
+   "muc": "bo",
+   "gc": "Lớp mạ kẽm nhôm magiê, hàng thương hiệu riêng"
+  },
+  {
+   "id": "T12",
+   "nhom": "Thép ống mạ kẽm Z080, Z120 và ống nhúng kẽm",
+   "pl": "Phụ lục 1 - Thép",
+   "khop": "^thep ong (ma kem|nhung kem)",
+   "tru": null,
+   "alias": [
+    "Thép ống mạ kẽm",
+    "Thép ống tráng kẽm",
+    "Thép ống nhúng kẽm"
+   ],
+   "muc": "td",
+   "gc": ""
+  },
+  {
+   "id": "T13",
+   "nhom": "Thép ống đen",
+   "pl": "Phụ lục 1 - Thép",
+   "khop": "^thep ong den",
+   "tru": null,
+   "alias": [
+    "Thép ống đen",
+    "Thép ống"
+   ],
+   "muc": "td",
+   "gc": "Tên \"Thép ống\" không ghi mạ thì hiểu là ống đen"
+  },
+  {
+   "id": "T14",
+   "nhom": "Thép ống Hoa Sen Mag Shield ZM080",
+   "pl": "Phụ lục 1 - Thép",
+   "khop": "^thep ong hoa sen",
+   "tru": null,
+   "alias": [],
+   "muc": "bo",
+   "gc": "Hàng thương hiệu riêng"
+  },
+  {
+   "id": "X01",
+   "nhom": "Xi măng xây tô, xây trát MC25",
+   "pl": "Phụ lục 2 - Xi măng",
+   "khop": "(xay to|xay trat|mc25)",
+   "tru": null,
+   "alias": [
+    "Xi măng xây tô",
+    "Xi măng xây trát",
+    "Xi măng MC25"
+   ],
+   "muc": "td",
+   "gc": ""
+  },
+  {
+   "id": "X02",
+   "nhom": "Xi măng PCB40 bền sun phát (PCB40-MS)",
+   "pl": "Phụ lục 2 - Xi măng",
+   "khop": "pcb40[-_ ]?ms",
+   "tru": null,
+   "alias": [
+    "Xi măng PCB40-MS",
+    "Xi măng bền sun phát PCB40",
+    "Xi măng bền sunfat PCB40"
+   ],
+   "muc": "td",
+   "gc": ""
+  },
+  {
+   "id": "X03",
+   "nhom": "Xi măng PCB50 bền sun phát (PCB50-MS)",
+   "pl": "Phụ lục 2 - Xi măng",
+   "khop": "pcb50[-_ ]?ms",
+   "tru": null,
+   "alias": [
+    "Xi măng PCB50-MS",
+    "Xi măng bền sun phát PCB50"
+   ],
+   "muc": "td",
+   "gc": ""
+  },
+  {
+   "id": "X04",
+   "nhom": "Xi măng xỉ lò cao bền sun phát PCBBFS40-HS, PCBBFS50-HS",
+   "pl": "Phụ lục 2 - Xi măng",
+   "khop": "pcbbfs ?(40|50)-hs",
+   "tru": null,
+   "alias": [],
+   "muc": "bo",
+   "gc": "Loại bền sun phát cao, dự toán ghi rõ mới ghép"
+  },
+  {
+   "id": "X05",
+   "nhom": "Xi măng xỉ lò cao PCBBFS40",
+   "pl": "Phụ lục 2 - Xi măng",
+   "khop": "pcbbfs ?40",
+   "tru": null,
+   "alias": [
+    "Xi măng xỉ lò cao PCBBFS40",
+    "Xi măng PCBBFS40"
+   ],
+   "muc": "td",
+   "gc": "Người duyệt chốt 1/1/2027: tên \"Xi măng xỉ lò cao\" không ghi mác thì CHƯA ghép, chờ biết đúng mác"
+  },
+  {
+   "id": "X06",
+   "nhom": "Xi măng xỉ lò cao PCBBFS50",
+   "pl": "Phụ lục 2 - Xi măng",
+   "khop": "pcbbfs ?50",
+   "tru": null,
+   "alias": [
+    "Xi măng xỉ lò cao PCBBFS50",
+    "Xi măng PCBBFS50"
+   ],
+   "muc": "td",
+   "gc": ""
+  },
+  {
+   "id": "X07",
+   "nhom": "Xi măng bền sun phát PCMSR40, PCMSR50",
+   "pl": "Phụ lục 2 - Xi măng",
+   "khop": "pcmsr ?(40|50)",
+   "tru": null,
+   "alias": [],
+   "muc": "bo",
+   "gc": "Loại đặc biệt, dự toán ghi rõ mới ghép"
+  },
+  {
+   "id": "X08",
+   "nhom": "Xi măng PCB40 (bao và rời, mọi hãng)",
+   "pl": "Phụ lục 2 - Xi măng",
+   "khop": "pcb ?40",
+   "tru": null,
+   "alias": [
+    "Xi măng PCB40",
+    "XM PCB40",
+    "Xi măng"
+   ],
+   "muc": "td",
+   "gc": "Theo cách app đang ghép; dòng tính theo bao chưa quy đổi được nên app chưa dùng"
+  },
+  {
+   "id": "X09",
+   "nhom": "Xi măng PCB50",
+   "pl": "Phụ lục 2 - Xi măng",
+   "khop": "pcb ?50",
+   "tru": null,
+   "alias": [
+    "Xi măng PCB50",
+    "XM PCB50"
+   ],
+   "muc": "td",
+   "gc": ""
+  },
+  {
+   "id": "X10",
+   "nhom": "Xi măng PCB30",
+   "pl": "Phụ lục 2 - Xi măng",
+   "khop": "pcb ?30",
+   "tru": null,
+   "alias": [
+    "Xi măng PCB30",
+    "XM PCB30"
+   ],
+   "muc": "td",
+   "gc": ""
+  },
+  {
+   "id": "X11",
+   "nhom": "Xi măng PC40",
+   "pl": "Phụ lục 2 - Xi măng",
+   "khop": "\\bpc ?40",
+   "tru": null,
+   "alias": [
+    "Xi măng PC40",
+    "XM PC40"
+   ],
+   "muc": "td",
+   "gc": ""
+  },
+  {
+   "id": "D00",
+   "nhom": "Đá loại 2 trở xuống, đá phong hóa, đá vàng, đá titan",
+   "pl": "Phụ lục 9 - Đá",
+   "khop": "^(da|mi|bot)\\b.*(loai [2-5]|\\bl[23]\\b|\\bb\\b|phong hoa|titan|vang|\\bv\\b|v\\(|4v|thuong|dau can|\\(ii\\)|m3$|khong dat)",
+   "tru": null,
+   "alias": [],
+   "muc": "bo",
+   "gc": "Khác phẩm cấp với đá dự toán thường dùng"
+  },
+  {
+   "id": "D01",
+   "nhom": "Đá 1x2 (gồm cách ghi 1 x 2, 1*2, 10x20)",
+   "pl": "Phụ lục 9 - Đá",
+   "khop": "^da (1( ?[x*] ?)2|10x20)\\b",
+   "tru": null,
+   "alias": [
+    "Đá 1x2",
+    "Đá dăm 1x2",
+    "Đá 1x2cm"
+   ],
+   "muc": "td",
+   "gc": ""
+  },
+  {
+   "id": "D02",
+   "nhom": "Đá 0x4",
+   "pl": "Phụ lục 9 - Đá",
+   "khop": "^da (cap phoi )?0( ?[x*] ?)4\\b",
+   "tru": "dmax",
+   "alias": [
+    "Đá 0x4",
+    "Cấp phối 0x4",
+    "Đá 0x40"
+   ],
+   "muc": "td",
+   "gc": ""
+  },
+  {
+   "id": "D03",
+   "nhom": "Đá 4x6 (gồm 4 x 6, 4*6, 40x60, 5x7)",
+   "pl": "Phụ lục 9 - Đá",
+   "khop": "^da (4( ?[x*] ?)6|40x60|5x7)\\b",
+   "tru": null,
+   "alias": [
+    "Đá 4x6",
+    "Đá dăm 4x6"
+   ],
+   "muc": "td",
+   "gc": ""
+  },
+  {
+   "id": "D04",
+   "nhom": "Đá 2x4 (gồm 20x40)",
+   "pl": "Phụ lục 9 - Đá",
+   "khop": "^da (2x4|20x40)\\b",
+   "tru": null,
+   "alias": [
+    "Đá 2x4",
+    "Đá dăm 2x4"
+   ],
+   "muc": "td",
+   "gc": ""
+  },
+  {
+   "id": "D05",
+   "nhom": "Đá 1x1",
+   "pl": "Phụ lục 9 - Đá",
+   "khop": "^da 1( ?[x*] ?)1\\b",
+   "tru": "mi sang",
+   "alias": [
+    "Đá 1x1"
+   ],
+   "muc": "td",
+   "gc": ""
+  },
+  {
+   "id": "D06",
+   "nhom": "Đá 0,5x1",
+   "pl": "Phụ lục 9 - Đá",
+   "khop": "^da 0[,.]5 ?x ?1\\b",
+   "tru": null,
+   "alias": [
+    "Đá 0,5x1",
+    "Đá 0.5x1"
+   ],
+   "muc": "td",
+   "gc": ""
+  },
+  {
+   "id": "D07",
+   "nhom": "Đá mi bụi",
+   "pl": "Phụ lục 9 - Đá",
+   "khop": "^(da )?mi bui|^da 0-5 \\(mi bui\\)",
+   "tru": null,
+   "alias": [
+    "Đá mi bụi"
+   ],
+   "muc": "td",
+   "gc": ""
+  },
+  {
+   "id": "D08",
+   "nhom": "Đá mi sàng",
+   "pl": "Phụ lục 9 - Đá",
+   "khop": "^(da )?mi sang|^da 5-10 \\(mi sang\\)|^da 1 x 1 \\(mi sang\\)",
+   "tru": null,
+   "alias": [
+    "Đá mi sàng"
+   ],
+   "muc": "td",
+   "gc": ""
+  },
+  {
+   "id": "D09",
+   "nhom": "Đá hộc",
+   "pl": "Phụ lục 9 - Đá",
+   "khop": "^da hoc",
+   "tru": "xo bo",
+   "alias": [
+    "Đá hộc"
+   ],
+   "muc": "td",
+   "gc": ""
+  },
+  {
+   "id": "D10",
+   "nhom": "Cấp phối đá dăm Dmax 25, loại 1",
+   "pl": "Phụ lục 9 - Đá",
+   "khop": "(cap phoi da dam (loai 1|dmax ?=? ?25)|^da (0x4 ?\\(? ?)?dmax ?0?x?25|^da 0x25)",
+   "tru": null,
+   "alias": [
+    "Cấp phối đá dăm Dmax 25",
+    "Cấp phối đá dăm loại 1",
+    "Cấp phối đá dăm lớp trên",
+    "CPĐD loại I"
+   ],
+   "muc": "td",
+   "gc": "Theo cách app đang ghép loại 1 với Dmax 25 và lớp trên"
+  },
+  {
+   "id": "D11",
+   "nhom": "Cấp phối đá dăm Dmax 37,5",
+   "pl": "Phụ lục 9 - Đá",
+   "khop": "(cap phoi da dam dmax ?=? ?37|^da (0x4 ?\\(? ?)?dmax ?0?x?37|37[.,]5)",
+   "tru": null,
+   "alias": [
+    "Cấp phối đá dăm Dmax 37,5",
+    "Cấp phối đá dăm loại 2",
+    "Cấp phối đá dăm lớp dưới",
+    "CPĐD loại II"
+   ],
+   "muc": "td",
+   "gc": "Theo cách app đang ghép loại 2 với Dmax 37,5 và lớp dưới"
+  },
+  {
+   "id": "D12",
+   "nhom": "Bột đá",
+   "pl": "Phụ lục 9 - Đá",
+   "khop": "^bot",
+   "tru": null,
+   "alias": [
+    "Bột đá"
+   ],
+   "muc": "td",
+   "gc": ""
+  },
+  {
+   "id": "D99",
+   "nhom": "Các tên đá còn lại (đá mi cát, mi hạt nhỏ, đá vệ sinh, cỡ lẻ)",
+   "pl": "Phụ lục 9 - Đá",
+   "khop": ".",
+   "tru": null,
+   "alias": [],
+   "muc": "bo",
+   "gc": "Dự toán ít dùng; có tên trùng sẵn thì app vẫn tự ghép"
+  },
+  {
+   "id": "C01",
+   "nhom": "Cát bê tông, cát thô mô đun 2 đến 3,3",
+   "pl": "Phụ lục 10 - Cát",
+   "khop": "(cat be tong|modul 2)",
+   "tru": null,
+   "alias": [
+    "Cát bê tông",
+    "Cát vàng",
+    "Cát vàng ML>2",
+    "Cát"
+   ],
+   "muc": "td",
+   "gc": "Theo cách app đang ghép"
+  },
+  {
+   "id": "C02",
+   "nhom": "Cát mô đun 1,6 đến 2,0 và cát xây tô",
+   "pl": "Phụ lục 10 - Cát",
+   "khop": "(modul tu 1.6|cat xay to)",
+   "tru": null,
+   "alias": [
+    "Cát xây tô",
+    "Cát mịn ML=1,5-2,0",
+    "Cát vàng ML=1,5-2",
+    "Cát mịn"
+   ],
+   "muc": "td",
+   "gc": "Theo cách app đang ghép"
+  },
+  {
+   "id": "C03",
+   "nhom": "Cát san lấp",
+   "pl": "Phụ lục 10 - Cát",
+   "khop": "cat san lap",
+   "tru": null,
+   "alias": [
+    "Cát san lấp",
+    "Cát nền",
+    "Cát đắp",
+    "Cát đắp nền đường",
+    "Cát đen san lấp"
+   ],
+   "muc": "td",
+   "gc": "Theo cách app đang ghép"
+  },
+  {
+   "id": "N9",
+   "nhom": "Bê tông nhựa chặt, nóng C9,5",
+   "pl": "Phụ lục 12 - Bê tông nhựa nóng",
+   "khop": "^be tong nhua (chat|nong) c9[.,]5\\b",
+   "tru": null,
+   "alias": [
+    "Bê tông nhựa chặt C9,5",
+    "Bê tông nhựa nóng C9,5",
+    "Bê tông nhựa C9,5",
+    "BTNC9,5",
+    "Bê tông nhựa hạt mịn C9,5"
+   ],
+   "muc": "td",
+   "gc": ""
+  },
+  {
+   "id": "N12",
+   "nhom": "Bê tông nhựa chặt, nóng C12,5",
+   "pl": "Phụ lục 12 - Bê tông nhựa nóng",
+   "khop": "^be tong nhua (chat|nong) c12[.,]5\\b",
+   "tru": null,
+   "alias": [
+    "Bê tông nhựa chặt C12,5",
+    "Bê tông nhựa nóng C12,5",
+    "Bê tông nhựa C12,5",
+    "BTNC12,5",
+    "Bê tông nhựa hạt mịn C12,5",
+    "Bê tông nhựa loại C <= 12,5"
+   ],
+   "muc": "td",
+   "gc": ""
+  },
+  {
+   "id": "N16",
+   "nhom": "Bê tông nhựa chặt, nóng C16",
+   "pl": "Phụ lục 12 - Bê tông nhựa nóng",
+   "khop": "^be tong nhua (chat|nong) c16\\b",
+   "tru": null,
+   "alias": [
+    "Bê tông nhựa chặt C16",
+    "Bê tông nhựa nóng C16",
+    "Bê tông nhựa C16",
+    "BTNC16",
+    "Bê tông nhựa hạt trung C16"
+   ],
+   "muc": "td",
+   "gc": ""
+  },
+  {
+   "id": "N19",
+   "nhom": "Bê tông nhựa chặt, nóng C19",
+   "pl": "Phụ lục 12 - Bê tông nhựa nóng",
+   "khop": "^be tong nhua (chat|nong) c19\\b",
+   "tru": null,
+   "alias": [
+    "Bê tông nhựa chặt C19",
+    "Bê tông nhựa nóng C19",
+    "Bê tông nhựa C19",
+    "BTNC19",
+    "Bê tông nhựa hạt trung C19"
+   ],
+   "muc": "td",
+   "gc": ""
+  },
+  {
+   "id": "N20",
+   "nhom": "Bê tông nhựa polime P12,5",
+   "pl": "Phụ lục 12 - Bê tông nhựa nóng",
+   "khop": "polime p12",
+   "tru": null,
+   "alias": [
+    "Bê tông nhựa Polyme 12,5",
+    "Bê tông nhựa polime 12,5",
+    "Bê tông nhựa polime P12,5"
+   ],
+   "muc": "td",
+   "gc": ""
+  },
+  {
+   "id": "N21",
+   "nhom": "Bê tông nhựa polime P19",
+   "pl": "Phụ lục 12 - Bê tông nhựa nóng",
+   "khop": "polime p19",
+   "tru": null,
+   "alias": [
+    "Bê tông nhựa Polyme 19",
+    "Bê tông nhựa polime 19",
+    "Bê tông nhựa polime P19"
+   ],
+   "muc": "td",
+   "gc": ""
+  },
+  {
+   "id": "N22",
+   "nhom": "Carboncor Asphalt",
+   "pl": "Phụ lục 12 - Bê tông nhựa nóng",
+   "khop": "^carboncor",
+   "tru": null,
+   "alias": [],
+   "muc": "bo",
+   "gc": "Tên thương mại, dự toán ghi đúng tên thì app tự ghép"
+  },
+  {
+   "id": "H01",
+   "nhom": "Nhũ tương CRS-1",
+   "pl": "Phụ lục 13 - Nhựa đường nhũ tương",
+   "khop": "crs-?1\\b(?!p)",
+   "tru": "crs-1p|polyme",
+   "alias": [
+    "Nhũ tương CRS-1",
+    "Nhũ tương CRS1",
+    "Nhũ tương gốc CRS1",
+    "Nhũ tương gốc axít CRS-1",
+    "Nhũ tương nhựa đường CRS-1"
+   ],
+   "muc": "td",
+   "gc": ""
+  },
+  {
+   "id": "H02",
+   "nhom": "Nhũ tương CRS-2",
+   "pl": "Phụ lục 13 - Nhựa đường nhũ tương",
+   "khop": "crs-?2\\b",
+   "tru": "polyme",
+   "alias": [
+    "Nhũ tương CRS-2",
+    "Nhũ tương CRS2"
+   ],
+   "muc": "td",
+   "gc": ""
+  },
+  {
+   "id": "H03",
+   "nhom": "Nhũ tương CSS-1",
+   "pl": "Phụ lục 13 - Nhựa đường nhũ tương",
+   "khop": "css-?1\\b(?!h)",
+   "tru": "css-1h",
+   "alias": [
+    "Nhũ tương CSS-1",
+    "Nhũ tương CSS1"
+   ],
+   "muc": "td",
+   "gc": ""
+  },
+  {
+   "id": "H04",
+   "nhom": "Nhũ tương CSS-1h",
+   "pl": "Phụ lục 13 - Nhựa đường nhũ tương",
+   "khop": "css-?1h",
+   "tru": "tai che",
+   "alias": [
+    "Nhũ tương CSS-1h",
+    "Nhũ tương CSS1h"
+   ],
+   "muc": "td",
+   "gc": ""
+  },
+  {
+   "id": "H05",
+   "nhom": "Nhũ tương polyme CRS-1P",
+   "pl": "Phụ lục 13 - Nhựa đường nhũ tương",
+   "khop": "crs-?1p",
+   "tru": null,
+   "alias": [
+    "Nhũ tương polyme CRS-1P",
+    "Nhũ tương CRS-1P",
+    "Nhũ tương polyme"
+   ],
+   "muc": "td",
+   "gc": "Theo cách app đang ghép"
+  },
+  {
+   "id": "H06",
+   "nhom": "Nhũ tương polyme CRS-2P",
+   "pl": "Phụ lục 13 - Nhựa đường nhũ tương",
+   "khop": "crs-?2p",
+   "tru": null,
+   "alias": [
+    "Nhũ tương polyme CRS-2P",
+    "Nhũ tương CRS-2P"
+   ],
+   "muc": "td",
+   "gc": ""
+  },
+  {
+   "id": "H07",
+   "nhom": "Nhựa đường lỏng MC-70",
+   "pl": "Phụ lục 13 - Nhựa đường nhũ tương",
+   "khop": "mc ?-?70",
+   "tru": null,
+   "alias": [
+    "Nhựa đường MC70",
+    "Nhựa đường lỏng MC70",
+    "Nhựa đường MC-70",
+    "Nhựa lỏng MC70"
+   ],
+   "muc": "td",
+   "gc": ""
+  },
+  {
+   "id": "H08",
+   "nhom": "Nhựa đường 60/70",
+   "pl": "Phụ lục 13 - Nhựa đường nhũ tương",
+   "khop": "nhua duong 60/70( pg64)? xa",
+   "tru": null,
+   "alias": [
+    "Nhựa đường 60/70",
+    "Bitum 60/70",
+    "Nhựa đường đặc nóng",
+    "Nhựa bitum",
+    "Nhựa"
+   ],
+   "muc": "td",
+   "gc": "Theo cách app đang ghép"
+  },
+  {
+   "id": "H09",
+   "nhom": "Nhựa đường 40/50",
+   "pl": "Phụ lục 13 - Nhựa đường nhũ tương",
+   "khop": "nhua duong 40/50( pg70)? xa",
+   "tru": null,
+   "alias": [
+    "Nhựa đường 40/50",
+    "Bitum 40/50"
+   ],
+   "muc": "td",
+   "gc": ""
+  },
+  {
+   "id": "H10",
+   "nhom": "Nhựa đường polyme PMB-III",
+   "pl": "Phụ lục 13 - Nhựa đường nhũ tương",
+   "khop": "pmb-iii xa$",
+   "tru": null,
+   "alias": [
+    "Nhựa đường polime PMB-III",
+    "Nhựa đường polyme PMB-III",
+    "Nhựa đường polime PMB3"
+   ],
+   "muc": "td",
+   "gc": "Tên \"Nhựa đường polime\" không ghi mác: chỉ tham khảo, xem H20"
+  },
+  {
+   "id": "H11",
+   "nhom": "Nhựa đường polyme PMB-I",
+   "pl": "Phụ lục 13 - Nhựa đường nhũ tương",
+   "khop": "pmb-i xa$",
+   "tru": null,
+   "alias": [
+    "Nhựa đường polime PMB-I",
+    "Nhựa đường polyme PMB-I"
+   ],
+   "muc": "td",
+   "gc": ""
+  },
+  {
+   "id": "H99",
+   "nhom": "Nhũ tương, nhựa đường chuyên dụng (thấm bám, Novabond, tái chế, bitum bọt, PG76, PG82)",
+   "pl": "Phụ lục 13 - Nhựa đường nhũ tương",
+   "khop": ".",
+   "tru": null,
+   "alias": [],
+   "muc": "bo",
+   "gc": "Hàng chuyên dụng theo công nghệ riêng"
+  },
+  {
+   "id": "B100",
+   "nhom": "Bê tông trộn sẵn M100, Sở ghi kèm C8",
+   "pl": "Phụ lục 14 - Bê tông thương phẩm",
+   "khop": "^be tong tron san m100\\b",
+   "tru": null,
+   "alias": [
+    "Bê tông thương phẩm M100",
+    "Bê tông M100",
+    "Vữa bê tông M100",
+    "Vữa bê tông đá 1x2 M100",
+    "Vữa bê tông C8",
+    "Bê tông C8"
+   ],
+   "muc": "td",
+   "gc": "Cấp C lấy theo chính dòng của Sở. Theo cách app đang ghép bê tông thương phẩm với \"Vữa bê tông M…\""
+  },
+  {
+   "id": "B150",
+   "nhom": "Bê tông trộn sẵn M150, Sở ghi kèm C10, C12",
+   "pl": "Phụ lục 14 - Bê tông thương phẩm",
+   "khop": "^be tong tron san m150\\b",
+   "tru": null,
+   "alias": [
+    "Bê tông thương phẩm M150",
+    "Bê tông M150",
+    "Vữa bê tông M150",
+    "Vữa bê tông đá 1x2 M150",
+    "Vữa bê tông C10",
+    "Bê tông C10",
+    "Vữa bê tông C12",
+    "Bê tông C12"
+   ],
+   "muc": "td",
+   "gc": "Cấp C lấy theo chính dòng của Sở. Theo cách app đang ghép bê tông thương phẩm với \"Vữa bê tông M…\""
+  },
+  {
+   "id": "B200",
+   "nhom": "Bê tông trộn sẵn M200, Sở ghi kèm C15",
+   "pl": "Phụ lục 14 - Bê tông thương phẩm",
+   "khop": "^be tong tron san m200\\b",
+   "tru": null,
+   "alias": [
+    "Bê tông thương phẩm M200",
+    "Bê tông M200",
+    "Vữa bê tông M200",
+    "Vữa bê tông đá 1x2 M200",
+    "Vữa bê tông C15",
+    "Bê tông C15"
+   ],
+   "muc": "td",
+   "gc": "Cấp C lấy theo chính dòng của Sở. Theo cách app đang ghép bê tông thương phẩm với \"Vữa bê tông M…\""
+  },
+  {
+   "id": "B250",
+   "nhom": "Bê tông trộn sẵn M250, Sở ghi kèm C20",
+   "pl": "Phụ lục 14 - Bê tông thương phẩm",
+   "khop": "^be tong tron san m250\\b",
+   "tru": null,
+   "alias": [
+    "Bê tông thương phẩm M250",
+    "Bê tông M250",
+    "Vữa bê tông M250",
+    "Vữa bê tông đá 1x2 M250",
+    "Vữa bê tông C20",
+    "Bê tông C20"
+   ],
+   "muc": "td",
+   "gc": "Cấp C lấy theo chính dòng của Sở. Theo cách app đang ghép bê tông thương phẩm với \"Vữa bê tông M…\""
+  },
+  {
+   "id": "B300",
+   "nhom": "Bê tông trộn sẵn M300, Sở ghi kèm C25",
+   "pl": "Phụ lục 14 - Bê tông thương phẩm",
+   "khop": "^be tong tron san m300\\b",
+   "tru": null,
+   "alias": [
+    "Bê tông thương phẩm M300",
+    "Bê tông M300",
+    "Vữa bê tông M300",
+    "Vữa bê tông đá 1x2 M300",
+    "Vữa bê tông C25",
+    "Bê tông C25"
+   ],
+   "muc": "td",
+   "gc": "Cấp C lấy theo chính dòng của Sở. Theo cách app đang ghép bê tông thương phẩm với \"Vữa bê tông M…\""
+  },
+  {
+   "id": "B350",
+   "nhom": "Bê tông trộn sẵn M350",
+   "pl": "Phụ lục 14 - Bê tông thương phẩm",
+   "khop": "^be tong tron san m350\\b",
+   "tru": null,
+   "alias": [
+    "Bê tông thương phẩm M350",
+    "Bê tông M350",
+    "Vữa bê tông M350",
+    "Vữa bê tông đá 1x2 M350"
+   ],
+   "muc": "td",
+   "gc": "Theo cách app đang ghép bê tông thương phẩm với \"Vữa bê tông M…\""
+  },
+  {
+   "id": "B400",
+   "nhom": "Bê tông trộn sẵn M400, Sở ghi kèm C30",
+   "pl": "Phụ lục 14 - Bê tông thương phẩm",
+   "khop": "^be tong tron san m400\\b",
+   "tru": null,
+   "alias": [
+    "Bê tông thương phẩm M400",
+    "Bê tông M400",
+    "Vữa bê tông M400",
+    "Vữa bê tông đá 1x2 M400",
+    "Vữa bê tông C30",
+    "Bê tông C30"
+   ],
+   "muc": "td",
+   "gc": "Cấp C lấy theo chính dòng của Sở. Theo cách app đang ghép bê tông thương phẩm với \"Vữa bê tông M…\""
+  },
+  {
+   "id": "B450",
+   "nhom": "Bê tông trộn sẵn M450, Sở ghi kèm C35",
+   "pl": "Phụ lục 14 - Bê tông thương phẩm",
+   "khop": "^be tong tron san m450\\b",
+   "tru": null,
+   "alias": [
+    "Bê tông thương phẩm M450",
+    "Bê tông M450",
+    "Vữa bê tông M450",
+    "Vữa bê tông đá 1x2 M450",
+    "Vữa bê tông C35",
+    "Bê tông C35"
+   ],
+   "muc": "td",
+   "gc": "Cấp C lấy theo chính dòng của Sở. Theo cách app đang ghép bê tông thương phẩm với \"Vữa bê tông M…\""
+  },
+  {
+   "id": "B500",
+   "nhom": "Bê tông trộn sẵn M500, Sở ghi kèm C40",
+   "pl": "Phụ lục 14 - Bê tông thương phẩm",
+   "khop": "^be tong tron san m500\\b",
+   "tru": null,
+   "alias": [
+    "Bê tông thương phẩm M500",
+    "Bê tông M500",
+    "Vữa bê tông M500",
+    "Vữa bê tông đá 1x2 M500",
+    "Vữa bê tông C40",
+    "Bê tông C40"
+   ],
+   "muc": "td",
+   "gc": "Cấp C lấy theo chính dòng của Sở. Theo cách app đang ghép bê tông thương phẩm với \"Vữa bê tông M…\""
+  },
+  {
+   "id": "B550",
+   "nhom": "Bê tông trộn sẵn M550",
+   "pl": "Phụ lục 14 - Bê tông thương phẩm",
+   "khop": "^be tong tron san m550\\b",
+   "tru": null,
+   "alias": [
+    "Bê tông thương phẩm M550",
+    "Bê tông M550",
+    "Vữa bê tông M550",
+    "Vữa bê tông đá 1x2 M550"
+   ],
+   "muc": "td",
+   "gc": "Theo cách app đang ghép bê tông thương phẩm với \"Vữa bê tông M…\""
+  },
+  {
+   "id": "B600",
+   "nhom": "Bê tông trộn sẵn M600, Sở ghi kèm C45",
+   "pl": "Phụ lục 14 - Bê tông thương phẩm",
+   "khop": "^be tong tron san m600\\b",
+   "tru": null,
+   "alias": [
+    "Bê tông thương phẩm M600",
+    "Bê tông M600",
+    "Vữa bê tông M600",
+    "Vữa bê tông đá 1x2 M600",
+    "Vữa bê tông C45",
+    "Bê tông C45"
+   ],
+   "muc": "td",
+   "gc": "Cấp C lấy theo chính dòng của Sở. Theo cách app đang ghép bê tông thương phẩm với \"Vữa bê tông M…\""
+  },
+  {
+   "id": "B700",
+   "nhom": "Bê tông trộn sẵn M700",
+   "pl": "Phụ lục 14 - Bê tông thương phẩm",
+   "khop": "^be tong tron san m700\\b",
+   "tru": null,
+   "alias": [
+    "Bê tông thương phẩm M700",
+    "Bê tông M700",
+    "Vữa bê tông M700",
+    "Vữa bê tông đá 1x2 M700"
+   ],
+   "muc": "td",
+   "gc": "Theo cách app đang ghép bê tông thương phẩm với \"Vữa bê tông M…\""
+  }
+ ],
+ "tham_khao": [
+  [
+   "T15",
+   "Tên dự toán \"Thép hình\" (không ghi loại)",
+   "Thép góc cạnh đều của Sở",
+   "Thép hình gồm I, H, U, L, giá mỗi loại khác nhau"
+  ],
+  [
+   "T16",
+   "Tên dự toán \"Thép tròn\" (không ghi đường kính)",
+   "Thép thanh vằn D12 đến D32",
+   "Không biết đường kính, mác"
+  ],
+  [
+   "T17",
+   "Tên dự toán \"Thép hộp\" (không ghi mạ kẽm)",
+   "Thép hộp mạ kẽm của Sở",
+   "Sở chỉ công bố loại mạ kẽm, đắt hơn thép hộp đen"
+  ],
+  [
+   "H20",
+   "Tên dự toán \"Nhựa đường polime\" (không ghi mác)",
+   "Nhựa đường polyme PMB-III",
+   "Không biết mác"
+  ],
+  [
+   "H21",
+   "Tên dự toán \"Nhũ tương gốc axít 60%\"",
+   "Nhũ tương CRS-1",
+   "Dự toán không ghi mác; file có bảng giá ghi CRS1 thì app tự ghép"
+  ],
+  [
+   "N30",
+   "Tên dự toán \"Bê tông nhựa Polyme 16\"",
+   "Bê tông nhựa polime P12,5 hoặc P19",
+   "Sở không công bố cỡ 16"
+  ]
+ ]
+}

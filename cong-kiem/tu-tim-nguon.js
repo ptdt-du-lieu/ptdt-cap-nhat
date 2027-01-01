@@ -23,9 +23,17 @@ const VC = [[/tai mo\b/, 'mo'], [/da bao gom (chi phi )?(boc xep|van chuyen)|bao
 /* điều kiện vận chuyển: xét lần lượt ô vận chuyển, ghi chú, điều kiện thương mại; ô đầu tiên nói rõ thì lấy */
 const kd = s => chuan(s).replace(/đ/g, 'd');
 function vanChuyen(r, noi) { if (/(^| )mo /.test(kd(noi) + ' ')) return 'mo'; for (const f of [r.van_chuyen, r.ghi_chu, r.dieu_kien_thuong_mai]) { const s = kd(f); if (!s) continue; for (const [re, k] of VC) if (re.test(s)) return k; } return null; }
+const tenBang = s => String(s).normalize('NFD').replace(/\p{Mn}/gu, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().replace(/[øɸφϕф]/g, 'd').replace(/\s+/g, ' ').trim();
+function ganTen(sach, bang) { const la = []; let n = 0;
+  for (const q of sach) { const t = tenBang(q.n), h = bang.nhom.find(x => x.pl === q.pl && new RegExp(x.khop).test(t) && !(x.tru && new RegExp(x.tru).test(t)));
+    if (!h) { la.push(`${q.pl || '(không phụ lục)'}: ${q.n}`); continue; } if (h.muc !== 'td') continue;
+    let ha = h.alias; if (/^B/.test(h.id) && !/\/ ?c\d/.test(t)) ha = ha.filter(x => !/ C\d/.test(x));
+    const a = [...new Set([...(q.alias || []), ...ha])].slice(0, 8); if (a.length) { q.alias = a; n++; } }
+  return { la, n }; }
 function doi(thuMuc, o) {
   const Q = o.quyTac || null, co = (s, x) => kd(s).includes(kd(x));
   const loi = [], dong = [], tep_goc = [], boVung = []; let dau = null;
+  if (o.bangTen && !Q) loi.push('Bảng tên tương đương chỉ dùng cùng --quy-tac (gói phiên bản 2); không có quy tắc thì bảng không được áp.');
   for (const tm of thuMuc) {
     const [d, pl = ''] = tm.split('='), ten = path.basename(d), doc = f => JSON.parse(fs.readFileSync(path.join(d, f), 'utf8'));
     let gia, ng, tk; try { gia = doc('gia.json'); ng = doc('nguon.json'); tk = doc('tu-kiem.json'); } catch (e) { loi.push(`${ten}: thiếu hoặc hỏng gia.json, nguon.json, tu-kiem.json (${e.message}).`); continue; }
@@ -113,6 +121,11 @@ function doi(thuMuc, o) {
         const d = sach.filter(q => q.gia === x.gia && q.u === x.u && q.v === vx && (m ? (q.pl || '').startsWith('Phụ lục ' + m[1] + ' ') && q.gc.startsWith('STT ' + m[2] + '.') : chuan(q.n) === chuan(x.n)));
         if (d.length !== 1) continue; const a = [x.n, ...(x.alias || [])].filter(s => chuan(s) !== chuan(d[0].n)).slice(0, 8); if (a.length) { d[0].alias = a; n++; } }
       ghiChu.push(`Kế thừa tên khác cho ${n} dòng từ ${K.length} dòng cùng văn bản trong kho kèm app (cùng giá, cùng khu vực).`); }
+    /* Tên vật tư tương đương theo bảng người duyệt đã duyệt (--bang-ten): trong một phụ lục lấy nhóm ĐẦU TIÊN khớp tên đã bỏ dấu; nhóm mức td thì cộng tên khác
+       (tên kế thừa giữ trước, tối đa 8), mức bo thì không. Tên không rơi vào nhóm nào thì DỪNG để người duyệt bổ sung bảng, không tự ghép. Không đổi con số nào. */
+    if (o.bangTen) { const { la, n } = ganTen(sach, o.bangTen);
+      if (la.length) loi.push(`${la.length} tên vật liệu chưa có trong bảng tên tương đương, cần người duyệt xếp nhóm: ${[...new Set(la)].slice(0, 20).join('; ')}${la.length > 20 ? '…' : ''}`);
+      ghiChu.push(`Gắn tên tương đương theo bảng cho ${n} trên ${sach.length} dòng.`); }
     dong.length = 0; dong.push(...sach);
   }
   const goi = { loai: 'gia-cong-bo', phien_ban: Q ? 2 : 1, ma: o.ma, chuoi: o.chuoi, vung: o.vung, ky: dau.ky, vb: dau.vb, co_quan: dau.co_quan, ngay: dau.ngay, nguon: dau.nguon, lap_ngay: o.hom, nguoi_lap: o.nguoi || 'Công cụ Tìm nguồn mới (Antigravity đọc), bộ chuyển của kho', chua_vat: true, ...(o.thay && o.thay.length ? { thay_nguon: o.thay } : {}), tep_goc, dong };
@@ -120,12 +133,13 @@ function doi(thuMuc, o) {
   if (!loi.length) { const k = GiaCongBo.kiem(goi, o.hom); if (!k.ok) loi.push(...k.loi.map(l => 'Hàm kiểm của app: ' + l)); }
   return { ok: !loi.length, loi, goi: loi.length ? null : goi, ghiChu };
 }
-module.exports = { doi, kyTu, ngayTu };
+module.exports = { doi, kyTu, ngayTu, tenBang, ganTen };
 if (require.main === module) {
   const a = process.argv.slice(2), o = { thay: [], hom: new Date(Date.now() + 7 * 36e5).toISOString().slice(0, 10) }, tm = [];
-  for (let i = 0; i < a.length; i++) { const m = /^--(ma|chuoi|vung|ra|hom|nguoi|thay|quy-tac|kho-kem)$/.exec(a[i]); if (!m) tm.push(a[i]); else if (m[1] === 'thay') o.thay.push(a[++i]); else o[m[1]] = a[++i]; }
+  for (let i = 0; i < a.length; i++) { const m = /^--(ma|chuoi|vung|ra|hom|nguoi|thay|quy-tac|kho-kem|bang-ten)$/.exec(a[i]); if (!m) tm.push(a[i]); else if (m[1] === 'thay') o.thay.push(a[++i]); else o[m[1]] = a[++i]; }
   if (!o.ma || !o.chuoi || !o.vung || !o.ra || !tm.length) { console.error('Cách dùng: node cong-kiem/tu-tim-nguon.js --ma <mã> --chuoi <chuỗi> --vung <khu vực> --ra <gói.json> [--thay "<nguồn được thay>"] <thư mục>[=<phụ lục>] …'); process.exit(2); }
   if (o['quy-tac']) o.quyTac = JSON.parse(fs.readFileSync(o['quy-tac'], 'utf8'));
+  if (o['bang-ten']) o.bangTen = JSON.parse(fs.readFileSync(o['bang-ten'], 'utf8'));
   if (o['kho-kem']) { require(path.resolve(o['kho-kem'])); o.khoKem = (global.KHOGIA || {}).items || []; }
   const r = doi(tm, o); for (const l of r.loi) console.log('HỎNG ' + l); for (const l of r.ghiChu || []) console.log('GHI CHÚ ' + l);
   if (!r.ok) { console.log(`KHÔNG RA GÓI: ${r.loi.length} điều hỏng`); process.exit(1); }
