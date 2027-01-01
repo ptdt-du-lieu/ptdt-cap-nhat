@@ -7,9 +7,11 @@
     { ma: 'tt38-2026', vb: 'Thông tư 38/2026/TT-BXD', nd: 'Định mức xây dựng', hl: '2026-07-01', het: '', dung: 'Giá gợi ý cho công tác thiếu đơn giá, đoán mã theo tên, cước vận chuyển giả định, so định mức của file', tien: 'uoc' },
     { ma: 'tt12-2021', vb: 'Thông tư 12/2021/TT-BXD', nd: 'Định mức xây dựng, bộ cũ', hl: '2021-10-15', het: '2026-07-01', dung: 'Dùng khi bộ mới không còn mã, tra bậc thợ, so với file lập theo bộ cũ', tien: 'uoc' },
     { ma: 'tt85-2026', vb: 'Thông tư 85/2026/TT-BXD', nd: 'Sửa đổi, bổ sung định mức của Thông tư 38/2026', hl: '2027-01-15', het: '', dung: 'App mới có danh sách mã để nhắc, chưa có số mới', tien: 'khong', thieu: 1 },
-    { ma: 'tt11-2019', vb: 'Thông tư 11/2019/TT-BXD', nd: 'Giá ca máy và thiết bị thi công', hl: '2020-02-15', het: '', dung: 'Tách giá ca máy thành khấu hao, sửa chữa, nhiên liệu khi file chỉ ghi tổng', tien: 'uoc', thay: 'Đã có Thông tư 13/2021 rồi Thông tư 37/2026 thay thế, app chưa có số mới' },
+    { ma: 'tt37-2026-cm', vb: 'Thông tư 37/2026/TT-BXD', nd: 'Giá ca máy và thiết bị thi công (Phụ lục IV)', hl: '2026-07-01', het: '', dung: 'Tách giá ca máy thành khấu hao, sửa chữa, nhiên liệu khi file chỉ ghi tổng, cho công trình mở từ bản 1.41', tien: 'uoc' },
+    { ma: 'tt11-2019', vb: 'Thông tư 11/2019/TT-BXD', nd: 'Giá ca máy và thiết bị thi công, bảng cũ', hl: '2020-02-15', het: '', dung: 'Công trình lưu trước bản 1.41 còn tách giá ca máy theo bảng này', tien: 'uoc', thay: 'Đã có Thông tư 13/2021 rồi Thông tư 37/2026 thay thế. Đổi sang bảng mới ở khối Công trình đang mở' },
     { ma: 'nd399-2026', vb: 'Nghị định 399/2026/NĐ-CP', nd: 'Lương tối thiểu vùng từ 01/01/2027', hl: '2027-01-01', het: '', dung: 'Mức thấp của dự báo giá nhân công. Cập nhật bằng nút Cập nhật căn cứ ở Dự báo giá', tien: 'co' },
-    { ma: 'nd349-tt36', vb: 'Nghị định 349/2026/NĐ-CP Điều 17, Thông tư 36/2026/TT-BXD', nd: 'Tỷ lệ giao thầu phụ, dự phòng trượt giá', hl: '', het: '', dung: 'Trích dẫn ở Dự báo giá và Giao thầu', tien: 'khong' }
+    { ma: 'nd349-2026', vb: 'Nghị định 349/2026/NĐ-CP', nd: 'Sửa đổi quy định về lựa chọn nhà thầu, có phần nhà thầu phụ', hl: '2026-09-09', het: '', dung: 'Trích dẫn ở Giao thầu', tien: 'khong' },
+    { ma: 'tt36-2026', vb: 'Thông tư 36/2026/TT-BXD', nd: 'Quản lý chi phí đầu tư xây dựng, dự phòng trượt giá. Có Quyết định 1538/QĐ-BXD ngày 28/8/2026 đính chính', hl: '2026-07-01', het: '', dung: 'Trích dẫn ở Dự báo giá', tien: 'khong' }
   ];
 
   const homNay = () => {
