@@ -1,0 +1,42 @@
+{
+  "ket_luan": "dat",
+  "so_dong": 25,
+  "so_dong_khop": 25,
+  "dong_lech": [],
+  "nghi_sot": [],
+  "dong_thieu_chu": [],
+  "dem_theo_trang": [
+    {
+      "trang": 1,
+      "so_dong": 0,
+      "so_gia_trong_dong": 0,
+      "so_chuoi_gia_lop_chu": 0
+    },
+    {
+      "trang": 2,
+      "so_dong": 0,
+      "so_gia_trong_dong": 0,
+      "so_chuoi_gia_lop_chu": 0
+    },
+    {
+      "trang": 3,
+      "so_dong": 0,
+      "so_gia_trong_dong": 0,
+      "so_chuoi_gia_lop_chu": 0
+    },
+    {
+      "trang": 4,
+      "so_dong": 16,
+      "so_gia_trong_dong": 16,
+      "so_chuoi_gia_lop_chu": 16
+    },
+    {
+      "trang": 5,
+      "so_dong": 9,
+      "so_gia_trong_dong": 9,
+      "so_chuoi_gia_lop_chu": 9
+    }
+  ],
+  "loi_cau_truc": [],
+  "ly_do": null
+}

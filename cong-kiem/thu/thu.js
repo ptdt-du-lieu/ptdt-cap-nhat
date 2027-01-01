@@ -1,7 +1,8 @@
 /* Bài thử cổng kiểm: dựng kho tạm từ kho thật, đưa vào các gói cố ý làm sai. Chạy: node cong-kiem/thu/thu.js */
 'use strict';
 const fs = require('fs'), os = require('os'), path = require('path');
-const K = require('../kiem.js'), GOC = path.resolve(__dirname, '../..');
+/* kho mẫu cố định (ảnh chụp mục lục số 1) để bài thử không đổi khi kho thật có gói mới */
+const K = require('../kiem.js'), GOC = path.resolve(__dirname, 'kho-mau'), CH = require('../tu-tim-nguon.js'), MAU = path.resolve(__dirname, 'mau');
 let dat = 0, hong = 0; const ok = (c, t, x) => { c ? dat++ : hong++; console.log((c ? 'ĐẠT  ' : 'HỎNG ') + t + (c || x == null ? '' : ' => ' + JSON.stringify(x).slice(0, 400))); };
 const T = fs.mkdtempSync(path.join(os.tmpdir(), 'thu-cong-kiem-'));
 const khoTam = () => { const d = fs.mkdtempSync(path.join(T, 'kho-')); fs.mkdirSync(path.join(d, 'goi')); fs.copyFileSync(path.join(GOC, 'muc-luc.json'), path.join(d, 'muc-luc.json')); for (const f of fs.readdirSync(path.join(GOC, 'goi'))) fs.copyFileSync(path.join(GOC, 'goi', f), path.join(d, 'goi', f)); return d; };
@@ -38,6 +39,36 @@ const co = (r, re) => r.loi.some(l => re.test(l));
   { const g = ccTot(); g.muc.cat.giua = 'sáu'; r = await chay(g); ok(!r.ok && co(r, /Hàm kiểm của app/), 'Gói sai dạng bị hàm kiểm của app chặn', r.loi); }
   { kho = khoTam(); fs.appendFileSync(path.join(kho, 'goi/can-cu-2027-01.json'), ' '); r = await chay(ccTot(), null, kho); ok(!r.ok && co(r, /Kho đang hỏng/), 'Kho có gói bị sửa tay (lệch mã băm) thì không cho thêm gì', r.loi); }
   { kho = khoTam(); r = await K.them(ghi('t.json', ccTot()), ghi('t2.json', { ...ccTot(), _x: 1 }), HOM, true, kho); ok(r.ok && JSON.parse(fs.readFileSync(path.join(kho, 'muc-luc.json'), 'utf8')).so === 1 && /Bảng so gói 2027-02/.test(r.bang), 'Chế độ chỉ kiểm: đạt nhưng không ghi gì, có bảng so', r.loi); }
+  /* ----- gói giá công bố (từ bản 1.40) ----- */
+  { const O = { ma: 'hn-2026-04', chuoi: 'sxd-ha-noi', vung: 'Hà Nội', hom: HOM, thay: [] }, D = path.join(MAU, 'hanoi-t4-2026'), L2 = path.join(MAU, 'hanoi-t4-2026-lop-chu.json');
+    const c = CH.doi([D], O); ok(c.ok && c.goi.dong.length === 25 && c.goi.ky === '04/2026' && c.goi.ngay === '2026-04-24' && c.goi.dong[0].noi && c.goi.tep_goc[0].sha256.length === 64, 'Bộ chuyển: đầu ra Tìm nguồn mới (Hà Nội 4/2026, 25 dòng) thành gói qua hàm kiểm của app', c.loi);
+    const g0 = () => sao(c.goi), them = (g, k, l2) => K.them(ghi('g.json', g), l2 || L2, HOM, false, k);
+    kho = khoTam(); r = await them(g0(), kho); const ml = JSON.parse(fs.readFileSync(path.join(kho, 'muc-luc.json'), 'utf8'));
+    ok(r.ok && ml.so === 2 && ml.goi.length === 2 && ml.goi_them.length === 1 && ml.goi_them[0].tep === 'goi/gia-hn-2026-04.json' && fs.existsSync(path.join(kho, 'bang-so/hn-2026-04.md')), 'Gói giá đạt: vào goi_them, mục lục lên số 2, có bảng so', r.loi);
+    ok(/SHA-256 d7c52b14/.test(r.bang) && /kinhtexaydung\.gov\.vn/.test(r.bang), 'Bảng so ghi văn bản, tệp gốc kèm mã băm và đường dẫn');
+    global.self = global; const C0 = require('./capnhat-1.39.js'), m0 = C0.kiemMucLuc(ml, HOM); ok(m0.ok && m0.d.goi.length === 2, 'Bản app 1.39 vẫn đọc được mục lục sau khi có gói giá', m0.loi);
+    ok((await K.kiemKho(HOM, kho)).loi.length === 0, 'Soát cả kho sau khi thêm gói giá: đạt');
+    { const g = g0(); g.ma = 'hn-2026-05'; g.ky = '05/2026'; g.ngay = '2026-05-25'; g.dong[0].gia *= 4; const l2 = sao(JSON.parse(fs.readFileSync(L2, 'utf8'))); l2.doc[0].trang['4'].push(g.dong[0].gia); r = await them(g, kho, ghi('l2.json', l2)); ok(!r.ok && co(r, /Vượt ngưỡng.*gấp 4\.00 lần/), 'Giá gấp 4 lần kỳ trước: dừng, nghi sai đơn vị', r.loi);
+      g.dong[0].gia = Math.round(g.dong[0].gia / 4 * 1.2); l2.doc[0].trang['4'].push(g.dong[0].gia); r = await K.them(ghi('g.json', g), ghi('l2.json', l2), HOM, true, kho); ok(r.ok && /\+20\.0%/.test(r.bang) && /giữ giá 24, tăng 1/.test(r.bang), 'Giá tăng 20%: không dừng nhưng nêu rõ trong bảng so', [r.loi, r.bang.slice(0, 600)]); }
+    { const g = g0(); g.ma = 'hn-2026-04b'; r = await them(g, kho); ok(!r.ok && co(r, /đã có gói kỳ 04\/2026/), 'Cùng chuỗi cùng kỳ phát hành lần hai bị chặn', r.loi); }
+    kho = khoTam();
+    { const g = g0(); g.dong[3].gia += 1000; r = await them(g, kho); ok(!r.ok && co(r, /Hai lần đọc độc lập lệch nhau ở 1 chỗ: dòng 4/), 'Một giá khác lớp chữ của tệp gốc: không phát hành', r.loi); }
+    { const g = g0(); g.dong[3].p = 2; r = await them(g, kho); ok(!r.ok && co(r, /lệch nhau/), 'Giá ghi sai trang: không phát hành', r.loi); }
+    { const g = g0(); g.tep_goc[0].sha256 = 'b'.repeat(64); r = await them(g, kho); ok(!r.ok && co(r, /bản đọc thứ hai không có tệp gốc/), 'Mã băm tệp gốc không khớp tệp đã đọc lần hai: không phát hành', r.loi); }
+    { const g = g0(); delete g.tep_goc; r = await them(g, kho); ok(!r.ok && co(r, /Thiếu tep_goc/), 'Thiếu tệp gốc: không phát hành', r.loi); }
+    { const g = g0(); g.nguon = 'https://baoxaydung.example.com/gia-thang-4'; r = await them(g, kho); ok(!r.ok && co(r, /trang của cơ quan nhà nước/), 'Bài công bố không ở trang nhà nước: không phát hành', r.loi); }
+    { const g = g0(); g.chua_vat = false; r = await them(g, kho); ok(!r.ok && co(r, /Hàm kiểm của app/), 'Giá không ghi chưa thuế: không phát hành', r.loi); }
+    { const g = g0(); g.dong[0].pl = 'Phụ lục lạ'; r = await them(g, kho); ok(!r.ok && co(r, /không ứng với tệp gốc nào/), 'Dòng ghi phụ lục không có tệp gốc: không phát hành', r.loi); }
+    ok(JSON.parse(fs.readFileSync(path.join(kho, 'muc-luc.json'), 'utf8')).so === 1 && fs.readdirSync(path.join(kho, 'goi')).length === 2, 'Sau các lần bị chặn kho không đổi');
+    const sua = (f, fn) => { const d = fs.mkdtempSync(path.join(T, 'tm-')); for (const x of fs.readdirSync(D)) fs.copyFileSync(path.join(D, x), path.join(d, x)); const o = JSON.parse(fs.readFileSync(path.join(d, f), 'utf8')); fn(o); fs.writeFileSync(path.join(d, f), JSON.stringify(o)); return CH.doi([d], O); };
+    let q = sua('nguon.json', o => { o.gia_da_gom_vat = true; }); ok(!q.ok && q.loi.some(l => /đã gồm thuế/.test(l)), 'Bộ chuyển dừng khi giá đã gồm thuế', q.loi);
+    q = sua('nguon.json', o => { o.gia_da_gom_vat = null; }); ok(!q.ok && q.loi.some(l => /không rõ/.test(l)), 'Bộ chuyển dừng khi không rõ thuế', q.loi);
+    q = sua('tu-kiem.json', o => { o.ket_luan = 'lech'; }); ok(!q.ok && q.loi.some(l => /tự kiểm/.test(l)), 'Bộ chuyển dừng khi tự kiểm của công cụ không đạt', q.loi);
+    q = sua('gia.json', o => { o[2].gia = null; }); ok(!q.ok && q.loi.some(l => /dòng 3: ô giá không đọc được/.test(l)), 'Bộ chuyển dừng khi có ô giá trống', q.loi);
+    q = sua('gia.json', o => { o[2].gia = { a: 1, b: 2 }; }); ok(!q.ok && q.loi.some(l => /nhiều cột giá/.test(l)), 'Bộ chuyển dừng khi bảng nhiều cột giá', q.loi);
+    q = sua('nguon.json', o => { o.ky_gia = 'quý II'; }); ok(!q.ok && q.loi.some(l => /ky/.test(l)), 'Bộ chuyển dừng khi không đọc được kỳ giá', q.loi);
+    q = sua('nguon.json', o => { o.mau_thuan = [{ truong: 'so_hieu', trong_tep: 'a', bai_dang: 'b' }]; }); ok(!q.ok && q.loi.some(l => /mâu thuẫn ở so_hieu/.test(l)), 'Bộ chuyển dừng khi tệp và bài đăng mâu thuẫn', q.loi);
+    const L = require('../doc-lop-chu.js').soTrongChu('Cát đen m3 390.000\n1,250,000 đ/tấn 14100000 TCVN 7570:2006 12,5 99'); ok(L.join() === '2006,7570,390000,1250000,14100000', 'Đọc số trong lớp chữ: nhận dấu chấm, dấu phẩy ngăn nghìn và số viết liền', L); }
   fs.rmSync(T, { recursive: true, force: true });
   console.log(hong ? `HỎNG ${hong}, đạt ${dat}` : `ĐẠT HẾT ${dat}`); process.exit(hong ? 1 : 0);
 })().catch(e => { console.log('LỖI ' + String(e.stack || e).slice(0, 800)); process.exit(2); });

@@ -22,3 +22,15 @@ Ai lập gói cũng theo đúng các bước này, kể cả khi đổi tài kho
 ## Hàm kiểm dùng chung với app
 
 `cong-kiem/app/` chứa đúng ba tệp của app (`capnhat.js`, `vanban.js`, `thitruong.js`). Cổng kiểm gọi chính các hàm mà app gọi khi nhận gói, nên gói qua cổng thì app nhận được. Khi app đổi các tệp này thì chép lại vào đây.
+
+## Gói bảng giá vật liệu công bố (loại `gia-cong-bo`, app từ bản 1.40)
+Mỗi gói là bảng giá của MỘT văn bản công bố (một cơ quan, một khu vực, một kỳ), giá chưa gồm thuế GTGT. App chỉ dùng gói để gợi ý giá, người dùng duyệt từng giá.
+
+1. Lập gói từ đầu ra của công cụ "Tìm nguồn mới" (mỗi thư mục một tệp gốc, có `gia.json`, `nguon.json`, `tu-kiem.json`):
+   `node cong-kiem/tu-tim-nguon.js --ma hcm-2026-11 --chuoi sxd-tp-hcm --vung "TP.HCM" --ra ung-vien.json <thư mục phụ lục 1>="Phụ lục 1" <thư mục phụ lục 2>="Phụ lục 2"`
+   Bộ chuyển không sửa con số nào và dừng khi: tự kiểm không đạt, giá đã gồm thuế hoặc không rõ, ô giá trống, bảng nhiều cột giá, thiếu số hiệu, ngày, kỳ, tệp và bài đăng mâu thuẫn.
+2. Bản đọc thứ hai, không dùng AI: `node cong-kiem/doc-lop-chu.js <các tệp PDF gốc> > ban-doc-2.json` (cần pdftotext). Mỗi giá trong gói phải có mặt ở đúng trang của đúng tệp gốc (nhận diện bằng SHA-256).
+3. `node cong-kiem/kiem.js them ung-vien.json ban-doc-2.json`. Ngoài các điều chung, cổng kiểm đòi: bài công bố ở trang nhà nước, có số hiệu, cơ quan, ngày, kỳ, khu vực; mọi dòng có trang; mọi tệp gốc có mã băm và đường dẫn. So với kỳ liền trước của cùng chuỗi: giá đổi quá 15% thì nêu trong bảng so; gấp 3 lần trở lên hoặc còn dưới một phần ba thì dừng (nghi sai đơn vị, sai chữ số).
+4. Gói loại này nằm ở ô `goi_them` của mục lục (thu hồi ở `thu_hoi_them`) để bản app 1.39 vẫn đọc được mục lục.
+
+Giới hạn đã biết: bản đọc thứ hai chỉ so con số theo trang. Tên, đơn vị, nơi bán chép sai, hoặc hai dòng cùng trang đổi giá cho nhau thì không bắt được: người kiểm phải đối chiếu mẫu với bản gốc trước khi phát hành. PDF scan không có lớp chữ thì không qua được bước 2.

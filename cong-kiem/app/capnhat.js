@@ -10,6 +10,9 @@
   const NGUON = ['./cap-nhat/'];
   const GIOI_HAN = { mucLuc: 200000, goi: 2000000, soGoi: 200, soNguon: 4 };
   const LOAI = ['goi-van-ban', 'can-cu-du-bao-gia'];
+  /* Loại gói thêm từ bản 1.40. Nằm ở ô goi_them, thu_hoi_them của mục lục để bản 1.39 (chỉ biết hai loại đầu) vẫn đọc được mục lục.
+     Trong goi_them, loại mà bản app này chưa biết thì bỏ qua, không coi là lỗi. */
+  const LOAI_THEM = ['gia-cong-bo'];
 
   const isObj = v => v != null && typeof v === 'object' && !Array.isArray(v);
   const ymd = s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(Date.parse(s + 'T00:00:00Z'));
@@ -113,7 +116,35 @@
       seen.add(k);
       goi.push({ loai: g.loai, ma: g.ma, tep: g.tep, sha256: g.sha256, cb: g.cb, ngay: g.ngay });
     });
+    let boQua = 0;
+    if (x.goi_them != null) {
+      if (!Array.isArray(x.goi_them) || x.goi_them.length > GIOI_HAN.soGoi) them('Danh sách gói thêm không hợp lệ.');
+      else x.goi_them.forEach((g, i) => {
+        const o = 'Gói thêm thứ ' + (i + 1) + ': ';
+        if (!isObj(g) || typeof g.loai !== 'string') return them(o + 'không đúng dạng.');
+        if (LOAI.includes(g.loai)) return them(o + 'loại gói này phải nằm ở danh sách chính.');
+        if (!LOAI_THEM.includes(g.loai)) { boQua++; return; }
+        if (!maHopLe(g.ma)) return them(o + 'mã gói không hợp lệ.');
+        if (!tepHopLe(g.tep)) return them(o + 'tên tệp không hợp lệ.');
+        if (typeof g.sha256 !== 'string' || !/^[0-9a-f]{64}$/.test(g.sha256)) return them(o + 'mã băm không hợp lệ.');
+        if (!Number.isInteger(g.cb) || g.cb < 2 || g.cb > GIOI_HAN.goi) return them(o + 'cỡ tệp không hợp lệ.');
+        if (!ymd(g.ngay)) return them(o + 'ngày không hợp lệ.');
+        const k = g.loai + '|' + g.ma;
+        if (seen.has(k)) return them(o + 'trùng mã với gói khác trong mục lục.');
+        seen.add(k);
+        goi.push({ loai: g.loai, ma: g.ma, tep: g.tep, sha256: g.sha256, cb: g.cb, ngay: g.ngay });
+      });
+    }
     const thu = [];
+    if (x.thu_hoi_them != null) {
+      if (!Array.isArray(x.thu_hoi_them) || x.thu_hoi_them.length > GIOI_HAN.soGoi) them('Danh sách thu hồi thêm không hợp lệ.');
+      else for (const t of x.thu_hoi_them) {
+        if (isObj(t) && typeof t.loai === 'string' && !LOAI.includes(t.loai) && !LOAI_THEM.includes(t.loai)) continue;
+        if (!isObj(t) || !LOAI_THEM.includes(t.loai) || !maHopLe(t.ma) || typeof t.ly_do !== 'string' || !t.ly_do.trim()) { them('Dòng thu hồi thêm không hợp lệ.'); continue; }
+        if (seen.has(t.loai + '|' + t.ma)) { them('Gói ' + t.ma + ' vừa phát hành vừa thu hồi.'); continue; }
+        thu.push({ loai: t.loai, ma: t.ma, ly_do: sach(t.ly_do.trim()) });
+      }
+    }
     if (x.thu_hoi != null) {
       if (!Array.isArray(x.thu_hoi) || x.thu_hoi.length > GIOI_HAN.soGoi) them('Danh sách thu hồi không hợp lệ.');
       else for (const t of x.thu_hoi) {
@@ -123,7 +154,7 @@
       }
     }
     if (loi.length) return { ok: false, loi, d: null };
-    return { ok: true, loi: [], d: { so: x.so, ngay: x.ngay, goi, thu_hoi: thu, chuyen: isObj(x.chuyen) ? x.chuyen : null } };
+    return { ok: true, loi: [], d: { so: x.so, ngay: x.ngay, goi, thu_hoi: thu, chuyen: isObj(x.chuyen) ? x.chuyen : null, boQua } };
   }
 
   // daCo: { 'loai|ma': sha256 đã nhận }. Trả về gói chưa có; gói trùng mã nhưng khác mã băm thì KHÔNG tải (mã đã phát hành không được đổi nội dung).
@@ -151,7 +182,7 @@
     let x;
     try { x = JSON.parse(giaiMa(b)); } catch (e) { return { ok: false, loi: ['Tệp không phải JSON hợp lệ.'] }; }
     if (!isObj(x) || x.loai !== g.loai) return { ok: false, loi: ['Loại gói trong tệp khác mục lục.'] };
-    const ma = g.loai === 'goi-van-ban' ? x.ma : maCanCu(x.ky);
+    const ma = g.loai === 'can-cu-du-bao-gia' ? maCanCu(x.ky) : x.ma;
     if (ma !== g.ma) return { ok: false, loi: ['Mã gói trong tệp (' + sach(ma) + ') khác mục lục (' + g.ma + ').'] };
     const f = kiem && kiem[g.loai];
     if (typeof f !== 'function') return { ok: false, loi: ['App chưa có hàm kiểm cho loại gói này.'] };
@@ -213,6 +244,6 @@
     return (ds || []).filter(g => g && g.d && ymd(g.d.hieu_luc) && ymd(hom) && g.d.hieu_luc <= hom && !bo.has(g.d.ma)).map(g => g.d.ma);
   }
 
-  root.CapNhat = { KHOA, NGUON, GIOI_HAN, sha256, nguonHopLe, kiemMucLuc, chon, kiemGoi, kiemChuyen, chuoiChuyen, maCanCu, chay, ccCongTrinh, vbMacDinh };
+  root.CapNhat = { LOAI, LOAI_THEM, KHOA, NGUON, GIOI_HAN, sha256, nguonHopLe, kiemMucLuc, chon, kiemGoi, kiemChuyen, chuoiChuyen, maCanCu, chay, ccCongTrinh, vbMacDinh };
   if (typeof module !== 'undefined') module.exports = root.CapNhat;
 })(typeof self !== 'undefined' ? self : typeof globalThis !== 'undefined' ? globalThis : this);
