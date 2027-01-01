@@ -95,7 +95,7 @@
 
   /* Gộp kho giá kèm app với các gói đã nhận. ds = [{ d }] (d đã qua kiểm). Không sửa khoGoc.
      Quy tắc: (1) trong cùng một chuỗi công bố, vật liệu nào có ở kỳ mới hơn thì bỏ dòng của kỳ cũ; vật liệu kỳ mới không công bố lại thì giữ dòng kỳ cũ;
-     (2) dòng của kho kèm app bị bỏ khi nguồn của nó chứa một chuỗi trong thay_nguon của gói VÀ gói có đúng vật liệu đó (tên hoặc tên khác, cùng đơn vị).
+     (2) dòng của kho kèm app bị bỏ khi nguồn của nó chứa một chuỗi trong thay_nguon của gói VÀ cùng khu vực với gói VÀ gói có đúng vật liệu đó (tên hoặc tên khác, cùng đơn vị).
      Trả về { items, them: số dòng từ gói, boGoc: số dòng kho kèm app bị thay, boCu: số dòng kỳ cũ bị thay, goi: [{ ma, chuoi, ky, vung, dong }] }. */
   function gop(khoGoc, ds) {
     const G = (Array.isArray(ds) ? ds : []).map(g => g && g.d).filter(d => isObj(d) && d.loai === 'gia-cong-bo' && Array.isArray(d.dong) && kySo(d.ky) != null);
@@ -109,12 +109,12 @@
       for (const k of moi) S.add(k); daCo.set(d.chuoi, S);
       tk.push({ ma: d.ma, chuoi: d.chuoi, ky: d.ky, vung: d.vung, dong: n });
     }
-    const thay = G.filter(d => d.thay_nguon && d.thay_nguon.length).map(d => ({ s: d.thay_nguon, k: new Set(d.dong.flatMap(r => [r.n, ...(r.alias || [])].map(a => khoa(a, r.u)))) }));
+    const thay = G.filter(d => d.thay_nguon && d.thay_nguon.length).map(d => ({ s: d.thay_nguon, v: chuan(d.vung), k: new Set(d.dong.flatMap(r => [r.n, ...(r.alias || [])].map(a => khoa(a, r.u)))) }));
     let boGoc = 0;
     const giu = goc.filter(x => {
       if (!x || typeof x.nguon !== 'string') return true;
       const ks = [x.n, ...(x.alias || [])].map(a => khoa(a, x.u));
-      const bo = thay.some(t => t.s.some(s => x.nguon.includes(s)) && ks.some(k => t.k.has(k)));
+      const bo = thay.some(t => t.v === chuan(x.vung || x.noi || '') && t.s.some(s => x.nguon.includes(s)) && ks.some(k => t.k.has(k)));
       if (bo) boGoc++; return !bo;
     });
     return { items: giu.concat(them), them: them.length, boGoc, boCu, goi: tk };
