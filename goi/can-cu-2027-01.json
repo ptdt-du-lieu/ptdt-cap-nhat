@@ -1,0 +1,153 @@
+{
+ "loai": "can-cu-du-bao-gia",
+ "ky": "01/2027",
+ "ngay": "2026-12-31",
+ "han": 35,
+ "lech": [
+  38,
+  63
+ ],
+ "nguon": {
+  "hcm": {
+   "ten": "Sở Xây dựng TP.HCM, Quyết định 3050",
+   "nd": "Chỉ số giá quý III/2026 so với năm 2025: cát 110,66; đá 122,24; thép 108,62; xi măng 103,63; nhựa đường 125,72; bê tông nhựa 118,21; vật tư san lấp 129,70; ống cống 130,45; cọc 131,31; nhân công 104,45",
+   "ngay": "15/10/2026",
+   "url": "https://cdn.thuvienphapluat.vn/uploads/tintuc/2026/11/16/chi-so-gia-xay-dung-thang-7-8-9-va-quy-3-2026-tphcm.pdf"
+  },
+  "dau": {
+   "ten": "Thanh Niên",
+   "nd": "Dầu Brent 87,03 USD một thùng, giảm 2,62% trong phiên",
+   "ngay": "31/12/2026",
+   "url": "https://thanhnien.vn/gia-xang-dau-hom-nay-31122026-dau-the-gioi-lao-doc-xang-e10-chieu-nay-the-nao-185261231083320222.htm"
+  },
+  "gia12": {
+   "ten": "Thương trường",
+   "nd": "Bảng giá tháng 11/2026 của Sở Xây dựng TP.HCM: cát bê tông tăng 11,15% so với tháng 10, đá 1×2 tăng 10,93%. Thép Hòa Phát tăng 300–910 đồng/kg ngày 23/12. Một số hãng xi măng báo tăng 70.000–100.000 đồng/tấn từ 03/01/2027",
+   "ngay": "24/12/2026",
+   "url": "https://thuongtruong.com.vn/news/vat-lieu-xay-dung-cuoi-nam-thep-tang-gia-cat-neo-cao-xi-mang-ruc-rich-tang-173697.html"
+  }
+ },
+ "muc": {
+  "cat": {
+   "thap": 0,
+   "giua": 5.5,
+   "cao": 11.2,
+   "cach": "Giữa: điểm giữa dự báo 3–8%. Cao: mức cát bê tông TP.HCM đã tăng riêng trong tháng 11/2026 (11,15%); chỉ số quý III/2026 là 10,66%. Thấp: giá đứng, là suy luận.",
+   "nguon": [
+    "bxd",
+    "gia12",
+    "hcm"
+   ]
+  },
+  "da": {
+   "thap": 0,
+   "giua": 5.5,
+   "cao": 22.2,
+   "cach": "Giữa: điểm giữa dự báo 3–8%. Cao: lặp lại mức tăng quý III/2026 so với năm 2025 ở TP.HCM. Riêng tháng 11/2026 đá 1×2 đã tăng 10,93%. Thấp: giá đứng, là suy luận.",
+   "nguon": [
+    "bxd",
+    "hcm",
+    "gia12"
+   ]
+  },
+  "dat": {
+   "thap": 0,
+   "giua": 5.5,
+   "cao": 29.7,
+   "cach": "Chưa có dự báo riêng cho đất, mức giữa lấy theo cát, đá là suy luận. Cao: lặp lại mức tăng vật tư san lấp quý III/2026 so với năm 2025 ở TP.HCM.",
+   "nguon": [
+    "bxd",
+    "hcm"
+   ]
+  },
+  "thep": {
+   "thap": -3.1,
+   "giua": 2.8,
+   "cao": 8.6,
+   "cach": "Thấp: theo quặng sắt 2027. Cao: lặp lại mức tăng quý III/2026 so với năm 2025 ở TP.HCM. Giữa: trung bình hai mức, là suy luận; thép trong nước vừa tăng giá cuối tháng 12/2026 nên nghiêng về phía cao.",
+   "nguon": [
+    "wb",
+    "hcm",
+    "gia12"
+   ]
+  },
+  "thepk": {
+   "thap": 0,
+   "giua": 2.8,
+   "cao": 8.6,
+   "cach": "Chưa có chỉ số giá riêng, lấy theo thép xây dựng. Cao: lặp lại mức tăng quý III/2026 so với năm 2025 ở TP.HCM. Thấp: giá đứng, là suy luận.",
+   "nguon": [
+    "hcm"
+   ]
+  },
+  "ximang": {
+   "thap": 0,
+   "giua": 2,
+   "cao": 3.6,
+   "cach": "Giữa: điểm giữa dự báo 1–3%. Cao: lặp lại mức tăng quý III/2026 so với năm 2025 ở TP.HCM. Thấp: giá đứng, là suy luận. Một số hãng báo tăng 70.000–100.000 đồng/tấn từ 03/01/2027, chưa đổi ra phần trăm nên chưa tính vào.",
+   "nguon": [
+    "bxd",
+    "hcm",
+    "gia12"
+   ]
+  },
+  "nhutuong": {
+   "thap": -9.2,
+   "giua": 0,
+   "cao": 25.7,
+   "cach": "Thấp: theo dầu 79 USD so với 87,03 USD hiện nay. Giữa: Bộ dự báo tăng 3–7% nhưng dầu đã hạ sau đó, nên để giá đứng, là suy luận. Cao: lặp lại mức tăng quý III/2026 so với năm 2025 ở TP.HCM.",
+   "nguon": [
+    "wb",
+    "bxd",
+    "hcm",
+    "dau"
+   ]
+  },
+  "btn": {
+   "thap": -6.4,
+   "giua": 1.7,
+   "cao": 18.2,
+   "cach": "Thấp và giữa: ghép 70% nhựa, 30% đá, tỷ lệ này là suy luận. Cao: lặp lại mức tăng quý III/2026 so với năm 2025 ở TP.HCM.",
+   "nguon": [
+    "wb",
+    "bxd",
+    "hcm",
+    "dau"
+   ]
+  },
+  "duc": {
+   "thap": 0,
+   "giua": 5.5,
+   "cao": 30.9,
+   "cach": "Giữa lấy theo cát, đá là suy luận. Cao: lặp lại mức tăng bình quân của ống cống và cọc bê tông quý III/2026 so với năm 2025 ở TP.HCM.",
+   "nguon": [
+    "bxd",
+    "hcm"
+   ]
+  },
+  "nc": {
+   "thap": 7.3,
+   "giua": 13.7,
+   "cao": 20,
+   "cach": "Thấp: theo lương tối thiểu vùng I. Cao: mức một nhà thầu lớn đã tăng. Giữa: trung bình hai mức, là suy luận. Chỉ số nhân công TP.HCM quý III/2026 mới tăng 4,45% so với 2025 vì đơn giá công bố chưa theo kịp giá thuê.",
+   "nguon": [
+    "luong",
+    "cong",
+    "hcm"
+   ],
+   "han": "2027-02-01",
+   "lyDo": "Đến 31/12/2026 chưa tìm thấy đơn giá nhân công xây dựng 2027 của TP.HCM, cần tìm lại"
+  },
+  "nl": {
+   "thap": -9.2,
+   "giua": -5.8,
+   "cao": 20.6,
+   "cach": "Theo dầu Brent 2027 so với 87,03 USD hiện nay: 79 USD, trung bình hai dự báo là 82, kịch bản cao 105. Giả định giá trong nước đổi cùng tỷ lệ.",
+   "nguon": [
+    "wb",
+    "eia",
+    "dau"
+   ]
+  }
+ }
+}
