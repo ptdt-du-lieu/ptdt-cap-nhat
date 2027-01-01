@@ -1,0 +1,5 @@
+{
+ "ghi_chu": "Tên miền của cơ quan nhà nước và tổ chức quốc tế chính thống. Nguồn ngoài danh sách này bị coi là nguồn tham khảo (báo chí, doanh nghiệp): gói văn bản không được dùng; căn cứ giá chỉ được dùng kèm ít nhất một nguồn chính thống cho mỗi nhóm.",
+ "duoi": ["gov.vn", "chinhphu.vn", "worldbank.org", "eia.gov", "imf.org"],
+ "ban_sao_van_ban_nha_nuoc": ["cdn.thuvienphapluat.vn", "thuvienphapluat.vn", "vbpl.vn"]
+}

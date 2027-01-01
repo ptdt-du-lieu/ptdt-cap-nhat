@@ -4,6 +4,8 @@ Kho này chỉ chứa dữ liệu do cơ quan nhà nước công bố, đã tác
 
 - `muc-luc.json`: danh sách gói, số thứ tự, mã băm SHA-256 và cỡ của từng gói.
 - `goi/`: gói văn bản định mức (`goi-van-ban`) và căn cứ dự báo giá (`can-cu-du-bao-gia`).
+- `cong-kiem/`: chương trình kiểm gói trước khi phát hành và quy trình lập gói (`cong-kiem/QUY-TRINH.md`).
+- `bang-so/`: bảng so cũ mới của từng gói, do cổng kiểm ghi.
 
 Quy tắc:
 
