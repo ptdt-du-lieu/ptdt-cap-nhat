@@ -34,3 +34,9 @@ Mỗi gói là bảng giá của MỘT văn bản công bố (một cơ quan, m�
 4. Gói loại này nằm ở ô `goi_them` của mục lục (thu hồi ở `thu_hoi_them`) để bản app 1.39 vẫn đọc được mục lục.
 
 Giới hạn đã biết: bản đọc thứ hai chỉ so con số theo trang. Tên, đơn vị, nơi bán chép sai, hoặc hai dòng cùng trang đổi giá cho nhau thì không bắt được: người kiểm phải đối chiếu mẫu với bản gốc trước khi phát hành. PDF scan không có lớp chữ thì không qua được bước 2.
+
+## Tên vật tư tương đương và phát hành lại (từ 01/01/2027)
+
+- Bảng `cong-kiem/quy-tac/bang-ten-hcm-sxd.json` do người duyệt duyệt. Khi lập gói giá TP.HCM, thêm `--bang-ten cong-kiem/quy-tac/bang-ten-hcm-sxd.json` cho `tu-tim-nguon.js`: mỗi dòng được gắn tên khác theo nhóm đầu tiên khớp trong phụ lục của nó. Việc này không đổi con số nào.
+- Tên của Sở không rơi vào nhóm nào thì bộ chuyển dừng và liệt kê. Không tự ghép: báo người duyệt xếp nhóm, sửa bảng, rồi chạy lại.
+- Gói đã phát hành không sửa. Phát hành lại một kỳ: lập gói mã mới rồi `kiem.js them <gói> <bản đọc hai> --thu-hoi <mã cũ> --ly-do "<lý do>"`. Mã cũ rời mục lục, vào `thu_hoi_them`, tệp cũ bị gỡ khỏi `goi/`.
