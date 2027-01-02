@@ -45,6 +45,7 @@ Giới hạn đã biết: bản đọc thứ hai chỉ so con số theo trang. T
 
 - Mỗi tỉnh một chuỗi: `chuoi` = `gia-<tỉnh>-sxd`, `ma` = `gia-<tỉnh>-<năm>-<tháng>`; tên tỉnh sau sáp nhập, không dấu, viết liền (`tayninh`, `dongnai`, `angiang`).
 - Trường thêm: `tinh` {ma, ten}; `vung` = tên tỉnh; `khu_vuc` [các khu vực trong gói]; mỗi dòng `nh` (thep, ximang, da, cat, btn, nhua, bttp; nhóm khác thì bỏ trống) và `vc` (tai_mo, tai_kho, den_cong_trinh, khong_ro); `ky_ten` khi công bố theo quý, `ky` là tháng cuối quý; `bao_kg` khi bao xi măng khác 50 kg.
+- Trường tùy chọn của dòng: `chi_cho` [tên huyện] khi Sở chỉ ghi giá cho một vài huyện trong khu vực `v` (không có là cả khu vực; tên huyện có thể trùng giữa các khu vực nên đọc cùng `v`); `nghi` là lý do khi nghi Sở ghi nhầm đơn vị. Ô `gc` vẫn ghi cùng nội dung bằng chữ. Giá chỉ có ở một vài huyện mà là giá đến công trình hoặc không rõ nơi giao thì bỏ dòng.
 - Dòng không có ô `v` là áp dụng cả tỉnh. Có `v` thì phải nằm trong `khu_vuc` và trong danh sách khu vực của app, nếu không app từ chối cả gói.
 - Giá khác nhau trong tỉnh mà app chưa chia được khu vực: bỏ dòng đó, không lấy trung bình.
 - Tối đa 3.000 dòng và 2.000.000 byte một gói. Một gói quá cỡ làm app từ chối cả mục lục.

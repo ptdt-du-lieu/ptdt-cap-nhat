@@ -1,8 +1,8 @@
 {
  "loai": "muc-luc-cap-nhat",
  "phien_ban": 1,
- "so": 3,
- "ngay": "2027-01-01",
+ "so": 4,
+ "ngay": "2027-01-02",
  "goi": [
   {
    "loai": "goi-van-ban",
@@ -29,6 +29,14 @@
    "sha256": "2345cdaa4d0a47f470591637c33815ed8aa0f840a37c9e0f0bb1cb557cab1ff0",
    "cb": 452082,
    "ngay": "2026-12-09"
+  },
+  {
+   "loai": "gia-cong-bo",
+   "ma": "gia-tayninh-2026-12",
+   "tep": "goi/gia-gia-tayninh-2026-12.json",
+   "sha256": "cef1f536d7c875dff782db888ddc345d48c738fc82ba7315185b563329ba9096",
+   "cb": 722790,
+   "ngay": "2026-12-21"
   }
  ],
  "thu_hoi_them": [
