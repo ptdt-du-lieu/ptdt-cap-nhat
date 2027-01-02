@@ -8,6 +8,7 @@
    Ai lập gói (Antigravity, Claude hay người) cũng phải qua đúng lệnh này. Bên lập gói không tự chấm. */
 'use strict';
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
+const GiaLech = require('./gia-lech.js');
 global.self = global;
 const GOC = path.resolve(__dirname, '..'), A = path.join(__dirname, 'app');
 const CapNhat = require(path.join(A, 'capnhat.js')), VanBan = require(path.join(A, 'vanban.js')), ThiTruong = require(path.join(A, 'thitruong.js')), GiaCongBo = require(path.join(A, 'giacongbo.js'));
@@ -60,6 +61,8 @@ function kiemNguon(g) {
     /* App (tới 1.44) lấy trung vị mọi dòng "Dầu diesel" trong kho giá, không xét khu vực: một gói có dòng này sẽ làm lệch gợi ý giá dầu của mọi tỉnh */
     const dau = (g.dong || []).filter(r => r && [r.n, ...(r.alias || [])].some(n => /^\s*dầu\s+(diesel|diezel|điezen|DO)/i.test(String(n).normalize('NFC')))).length;
     if (dau) loi.push(`${dau} dòng dầu diesel: gói giá vật liệu không được chứa dầu diesel vì app dùng chung giá dầu cho mọi khu vực.`);
+    const lech = GiaLech.lech(g).giu;
+    if (lech.length) loi.push(`${lech.length} dòng giá lệch từ ${GiaLech.LAN} lần so với dòng cùng nhóm, cùng đơn vị (${lech.slice(0, 5).map(x => `trang ${x.dong.p} ${x.dong.n}: ${x.dong.gia}/${x.dong.u}`).join('; ')}). Tách ra bằng cong-kiem/gia-lech.js rồi phát hành phần còn lại.`);
     const T = Array.isArray(g.tep_goc) ? g.tep_goc : [];
     if (!T.length) loi.push('Thiếu tep_goc: mỗi tệp bản gốc phải ghi tên, mã băm SHA-256 và đường dẫn tải.');
     const pls = new Set();

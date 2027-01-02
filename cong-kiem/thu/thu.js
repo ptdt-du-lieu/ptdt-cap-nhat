@@ -44,6 +44,10 @@ const co = (r, re) => r.loi.some(l => re.test(l));
     const c = CH.doi([D], O); ok(c.ok && c.goi.dong.length === 25 && c.goi.ky === '04/2026' && c.goi.ngay === '2026-04-24' && c.goi.dong[0].noi && c.goi.tep_goc[0].sha256.length === 64, 'Bộ chuyển: đầu ra Tìm nguồn mới (Hà Nội 4/2026, 25 dòng) thành gói qua hàm kiểm của app', c.loi);
     const g0 = () => sao(c.goi), them = (g, k, l2) => K.them(ghi('g.json', g), l2 || L2, HOM, false, k);
     { const g = g0(); g.dong[0].n = 'Dầu diesel 0,05S'; const q = await them(g, khoTam()); ok(!q.ok && co(q, /dầu diesel/), 'Gói giá có dòng dầu diesel bị từ chối', q.loi); }
+    { const g = g0(), m = g.dong[0]; g.dong.forEach(r => { r.nh = 'da'; r.u = 'm3'; r.gia = 300000; }); const { lech } = require('../gia-lech.js');
+      const sl = lech(g).giu.length; m.gia = 1100000; const d1 = lech(g).giu.length; m.gia = 1200000; const d2 = lech(g).giu; m.gia = 75000; const d3 = lech(g).giu.length; delete m.nh; const d4 = lech(g).giu.length;
+      ok(sl === 0 && d1 === 0 && d2.length === 1 && d2[0].dong === m && d3 === 1 && d4 === 0, 'Giá lệch: từ 4 lần thì giữ lại (cao hoặc thấp), dưới 4 lần và dòng ngoài nhóm thì không', [sl, d1, d2.length, d3, d4]);
+      m.nh = 'da'; m.gia = 1200000; const q = await them(g, khoTam()); ok(!q.ok && co(q, /lệch từ 4 lần/), 'Gói còn dòng giá lệch từ 4 lần bị cổng từ chối', q.loi); }
     { const k = khoTam(); fs.mkdirSync(path.join(k, 'cong-kiem'), { recursive: true }); fs.writeFileSync(path.join(k, 'cong-kiem', 'tam-giu.json'), JSON.stringify({ chi_chuoi: ['gia-hcm-sxd'], ly_do: 'thử' })); const q = await them(g0(), k), t = await K.them(ghi('g.json', g0()), L2, HOM, true, k);
       ok(!q.ok && co(q, /tạm giữ chuỗi/) && t.ok && t.ghi.some(l => /tạm giữ/.test(l)), 'Chuỗi đang tạm giữ: không phát hành được, chế độ chỉ kiểm vẫn chạy', [q.loi, t.loi]); }
     kho = khoTam(); r = await them(g0(), kho); const ml = JSON.parse(fs.readFileSync(path.join(kho, 'muc-luc.json'), 'utf8'));

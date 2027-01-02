@@ -51,3 +51,8 @@ Giới hạn đã biết: bản đọc thứ hai chỉ so con số theo trang. T
 - Không đưa dầu diesel vào gói giá. Giá đã gồm thuế thì chưa phát hành.
 - `cong-kiem/tam-giu.json` giới hạn chuỗi được phát hành khi phần mềm dùng chung chưa sẵn sàng. Xóa tệp là gỡ giới hạn.
 - Đổi dạng gói hoặc mục lục thì báo các bên dùng chung kho trước.
+
+### Giá lệch nhiều lần (giữ lại, không đăng)
+
+- Trước `kiem.js them`, chạy `node cong-kiem/gia-lech.js <gói.json>`. Dòng có giá gấp từ 4 lần, hoặc chỉ bằng một phần tư trở xuống, so với giá giữa của các dòng cùng nhóm `nh`, cùng đơn vị thì bị tách ra, ghi vào `<gói>.giu-lai.json`; phần còn lại phát hành bình thường. Cổng từ chối gói còn dòng như vậy. Không sửa số, không sửa đơn vị của Sở.
+- Giới hạn đã biết: không bắt được dòng ngoài 7 nhóm (ví dụ gạch ghi đơn vị m3), sai lệch dưới 4 lần, và nhóm có dưới 5 dòng cùng đơn vị. Dòng giữ lại có thể là giá đúng của quy cách đặc biệt: mở văn bản gốc xem trước khi kết luận.
