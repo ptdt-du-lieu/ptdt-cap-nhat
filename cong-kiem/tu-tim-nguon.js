@@ -31,7 +31,7 @@ function ganTen(sach, bang) { const la = []; let n = 0;
     const a = [...new Set([...(q.alias || []), ...ha])].slice(0, 8); if (a.length) { q.alias = a; n++; } }
   return { la, n }; }
 function doi(thuMuc, o) {
-  const Q = o.quyTac || null, co = (s, x) => kd(s).includes(kd(x));
+  const tenLa = [], Q = o.quyTac || null, co = (s, x) => kd(s).includes(kd(x));
   const loi = [], dong = [], tep_goc = [], boVung = []; let dau = null;
   if (o.bangTen && !Q) loi.push('Bảng tên tương đương chỉ dùng cùng --quy-tac (gói phiên bản 2); không có quy tắc thì bảng không được áp.');
   for (const tm of thuMuc) {
@@ -122,16 +122,16 @@ function doi(thuMuc, o) {
         if (d.length !== 1) continue; const a = [x.n, ...(x.alias || [])].filter(s => chuan(s) !== chuan(d[0].n)).slice(0, 8); if (a.length) { d[0].alias = a; n++; } }
       ghiChu.push(`Kế thừa tên khác cho ${n} dòng từ ${K.length} dòng cùng văn bản trong kho kèm app (cùng giá, cùng khu vực).`); }
     /* Tên vật tư tương đương theo bảng người duyệt đã duyệt (--bang-ten): trong một phụ lục lấy nhóm ĐẦU TIÊN khớp tên đã bỏ dấu; nhóm mức td thì cộng tên khác
-       (tên kế thừa giữ trước, tối đa 8), mức bo thì không. Tên không rơi vào nhóm nào thì DỪNG để người duyệt bổ sung bảng, không tự ghép. Không đổi con số nào. */
+       (tên kế thừa giữ trước, tối đa 8), mức bo thì không. Tên không rơi vào nhóm nào thì giữ nguyên tên của Sở và ghi vào danh sách tenLa, không tự ghép, không dừng (người duyệt chọn 02/01/2027). Không đổi con số nào. */
     if (o.bangTen) { const { la, n } = ganTen(sach, o.bangTen);
-      if (la.length) loi.push(`${la.length} tên vật liệu chưa có trong bảng tên tương đương, cần người duyệt xếp nhóm: ${[...new Set(la)].slice(0, 20).join('; ')}${la.length > 20 ? '…' : ''}`);
+      if (la.length) { tenLa.push(...new Set(la)); ghiChu.push(`${tenLa.length} tên vật liệu chưa có trong bảng tên tương đương: giữ nguyên tên của Sở, không ghép. Danh sách ghi cạnh gói, tệp .ten-la.json.`); }
       ghiChu.push(`Gắn tên tương đương theo bảng cho ${n} trên ${sach.length} dòng.`); }
     dong.length = 0; dong.push(...sach);
   }
   const goi = { loai: 'gia-cong-bo', phien_ban: Q ? 2 : 1, ma: o.ma, chuoi: o.chuoi, vung: o.vung, ky: dau.ky, vb: dau.vb, co_quan: dau.co_quan, ngay: dau.ngay, nguon: dau.nguon, lap_ngay: o.hom, nguoi_lap: o.nguoi || 'Công cụ Tìm nguồn mới (Antigravity đọc), bộ chuyển của kho', chua_vat: true, ...(o.thay && o.thay.length ? { thay_nguon: o.thay } : {}), tep_goc, dong };
   if (!loi.length && dong.length > GiaCongBo.GIOI_HAN.dong) loi.push(`Gói có ${dong.length} dòng, quá ${GiaCongBo.GIOI_HAN.dong} dòng một gói. Chia theo phụ lục thành nhiều gói.`);
   if (!loi.length) { const k = GiaCongBo.kiem(goi, o.hom); if (!k.ok) loi.push(...k.loi.map(l => 'Hàm kiểm của app: ' + l)); }
-  return { ok: !loi.length, loi, goi: loi.length ? null : goi, ghiChu };
+  return { ok: !loi.length, loi, goi: loi.length ? null : goi, ghiChu, tenLa };
 }
 module.exports = { doi, kyTu, ngayTu, tenBang, ganTen };
 if (require.main === module) {
@@ -143,5 +143,5 @@ if (require.main === module) {
   if (o['kho-kem']) { require(path.resolve(o['kho-kem'])); o.khoKem = (global.KHOGIA || {}).items || []; }
   const r = doi(tm, o); for (const l of r.loi) console.log('HỎNG ' + l); for (const l of r.ghiChu || []) console.log('GHI CHÚ ' + l);
   if (!r.ok) { console.log(`KHÔNG RA GÓI: ${r.loi.length} điều hỏng`); process.exit(1); }
-  fs.writeFileSync(o.ra, JSON.stringify(r.goi)); console.log(`ĐÃ RA GÓI ${o.ra}: ${r.goi.dong.length} dòng giá, ${r.goi.tep_goc.length} tệp gốc. Chưa phát hành: còn phải qua "kiem.js them" với bản đọc thứ hai.`);
+  fs.writeFileSync(o.ra, JSON.stringify(r.goi)); if (r.tenLa.length) fs.writeFileSync(o.ra.replace(/\.json$/, '') + '.ten-la.json', JSON.stringify(r.tenLa, null, 1) + '\n'); console.log(`ĐÃ RA GÓI ${o.ra}: ${r.goi.dong.length} dòng giá, ${r.goi.tep_goc.length} tệp gốc. Chưa phát hành: còn phải qua "kiem.js them" với bản đọc thứ hai.`);
 }

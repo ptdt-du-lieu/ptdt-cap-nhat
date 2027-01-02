@@ -38,5 +38,16 @@ Giới hạn đã biết: bản đọc thứ hai chỉ so con số theo trang. T
 ## Tên vật tư tương đương và phát hành lại (từ 01/01/2027)
 
 - Bảng `cong-kiem/quy-tac/bang-ten-hcm-sxd.json` do người duyệt duyệt. Khi lập gói giá TP.HCM, thêm `--bang-ten cong-kiem/quy-tac/bang-ten-hcm-sxd.json` cho `tu-tim-nguon.js`: mỗi dòng được gắn tên khác theo nhóm đầu tiên khớp trong phụ lục của nó. Việc này không đổi con số nào.
-- Tên của Sở không rơi vào nhóm nào thì bộ chuyển dừng và liệt kê. Không tự ghép: báo người duyệt xếp nhóm, sửa bảng, rồi chạy lại.
+- Tên của Sở không rơi vào nhóm nào (từ 02/01/2027): giữ nguyên tên của Sở, không ghép, không dừng. Bộ chuyển ghi danh sách vào `<gói>.ten-la.json` để bổ sung bảng dần.
 - Gói đã phát hành không sửa. Phát hành lại một kỳ: lập gói mã mới rồi `kiem.js them <gói> <bản đọc hai> --thu-hoi <mã cũ> --ly-do "<lý do>"`. Mã cũ rời mục lục, vào `thu_hoi_them`, tệp cũ bị gỡ khỏi `goi/`.
+
+## Gói giá nhiều tỉnh (từ 02/01/2027)
+
+- Mỗi tỉnh một chuỗi: `chuoi` = `gia-<tỉnh>-sxd`, `ma` = `gia-<tỉnh>-<năm>-<tháng>`; tên tỉnh sau sáp nhập, không dấu, viết liền (`tayninh`, `dongnai`, `angiang`).
+- Trường thêm: `tinh` {ma, ten}; `vung` = tên tỉnh; `khu_vuc` [các khu vực trong gói]; mỗi dòng `nh` (thep, ximang, da, cat, btn, nhua, bttp; nhóm khác thì bỏ trống) và `vc` (tai_mo, tai_kho, den_cong_trinh, khong_ro); `ky_ten` khi công bố theo quý, `ky` là tháng cuối quý; `bao_kg` khi bao xi măng khác 50 kg.
+- Dòng không có ô `v` là áp dụng cả tỉnh. Có `v` thì phải nằm trong `khu_vuc` và trong danh sách khu vực của app, nếu không app từ chối cả gói.
+- Giá khác nhau trong tỉnh mà app chưa chia được khu vực: bỏ dòng đó, không lấy trung bình.
+- Tối đa 3.000 dòng và 2.000.000 byte một gói. Một gói quá cỡ làm app từ chối cả mục lục.
+- Không đưa dầu diesel vào gói giá. Giá đã gồm thuế thì chưa phát hành.
+- `cong-kiem/tam-giu.json` giới hạn chuỗi được phát hành khi phần mềm dùng chung chưa sẵn sàng. Xóa tệp là gỡ giới hạn.
+- Đổi dạng gói hoặc mục lục thì báo các bên dùng chung kho trước.

@@ -57,6 +57,9 @@ function kiemNguon(g) {
     for (const k of ['vb', 'co_quan', 'ngay', 'ky', 'vung', 'nguon', 'nguoi_lap', 'lap_ngay']) if (typeof g[k] !== 'string' || !g[k].trim()) loi.push(`Thiếu ${k} (số hiệu, cơ quan công bố, ngày, kỳ giá, khu vực, đường dẫn bài công bố, người lập, ngày lập đều bắt buộc).`);
     if (typeof g.nguon === 'string') { const l = loaiNguon(g.nguon); if (l !== 'chinh-thong') loi.push(`Đường dẫn bài công bố phải là https trên trang của cơ quan nhà nước, đang là loại "${l}": ${g.nguon}`); }
     if (typeof g.vb === 'string' && !/\d+.*\/.*[A-Za-zĐ]/.test(g.vb)) loi.push(`Số hiệu văn bản công bố không đúng dạng số/ký hiệu: ${g.vb}`);
+    /* App (tới 1.44) lấy trung vị mọi dòng "Dầu diesel" trong kho giá, không xét khu vực: một gói có dòng này sẽ làm lệch gợi ý giá dầu của mọi tỉnh */
+    const dau = (g.dong || []).filter(r => r && [r.n, ...(r.alias || [])].some(n => /^\s*dầu\s+(diesel|diezel|điezen|DO)/i.test(String(n).normalize('NFC')))).length;
+    if (dau) loi.push(`${dau} dòng dầu diesel: gói giá vật liệu không được chứa dầu diesel vì app dùng chung giá dầu cho mọi khu vực.`);
     const T = Array.isArray(g.tep_goc) ? g.tep_goc : [];
     if (!T.length) loi.push('Thiếu tep_goc: mỗi tệp bản gốc phải ghi tên, mã băm SHA-256 và đường dẫn tải.');
     const pls = new Set();
@@ -172,6 +175,9 @@ async function them(fUng, fDoc2, hom, thu, goc = GOC, thuHoiMa = null, lyDo = ''
   if (raw.length > CapNhat.GIOI_HAN.goi) loi.push(`Gói nặng ${raw.length} byte, quá giới hạn ${CapNhat.GIOI_HAN.goi}.`);
   const cu = moiGoi(ml).find(x => x.loai === g.loai && x.ma === ma);
   if (cu) loi.push(cu.sha256 === sha(raw) ? `Gói ${ma} đã có trong kho với đúng nội dung này.` : `Mã ${ma} đã phát hành với nội dung khác. Gói đã phát hành không được sửa: phát hành mã mới và ghi mã cũ vào thu_hoi.`);
+  /* Tạm giữ: chỉ các chuỗi trong danh sách được phát hành. Chế độ --thu vẫn kiểm bình thường. Gỡ bằng cách xóa tệp tam-giu.json. */
+  const fGiu = path.join(goc, 'cong-kiem', 'tam-giu.json'), giu = fs.existsSync(fGiu) ? doc(fGiu) : null;
+  if (giu && g.loai === 'gia-cong-bo' && !(giu.chi_chuoi || []).includes(g.chuoi)) { const c = `Đang tạm giữ chuỗi ${g.chuoi}: ${giu.ly_do}`; if (thu) ghi.push(c); else loi.push(c); }
   const qn = kiemNguon(g); loi.push(...qn.loi.map(l => 'Nguồn: ' + l)); ghi.push(...qn.ghi);
   if (g2.loai !== g.loai) loi.push('Bản đọc thứ hai khác loại gói.');
   else { const lech = soHaiLanDoc(g, g2); if (lech.length) loi.push(`Hai lần đọc độc lập lệch nhau ở ${lech.length} chỗ: ${lech.slice(0, 12).join(', ')}${lech.length > 12 ? '…' : ''}`); }
