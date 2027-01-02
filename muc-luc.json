@@ -1,7 +1,7 @@
 {
  "loai": "muc-luc-cap-nhat",
  "phien_ban": 1,
- "so": 4,
+ "so": 5,
  "ngay": "2027-01-02",
  "goi": [
   {
@@ -37,6 +37,14 @@
    "sha256": "cef1f536d7c875dff782db888ddc345d48c738fc82ba7315185b563329ba9096",
    "cb": 722790,
    "ngay": "2026-12-21"
+  },
+  {
+   "loai": "gia-cong-bo",
+   "ma": "gia-dongnai-2026-12",
+   "tep": "goi/gia-gia-dongnai-2026-12.json",
+   "sha256": "f9ddbb3e73344e797eb47b0c740c8c1022c364c9f46d1afe8d2a8aa608e1542c",
+   "cb": 199641,
+   "ngay": "2026-12-24"
   }
  ],
  "thu_hoi_them": [
